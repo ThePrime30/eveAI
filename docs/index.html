@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eveAI — Android AI Chat with Your Own API Keys</title>
+<meta name="description" content="eveAI is a free, open-source Android AI chat app that uses your own API keys for OpenAI, Claude, Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI or a local server.">
+<meta name="author" content="ThePrime30">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://theprime30.github.io/eveAI/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="eveAI">
+<meta property="og:title" content="eveAI — AI chat for Android with your own API keys">
+<meta property="og:description" content="eveAI is a free, open-source Android AI chat app that uses your own API keys for OpenAI, Claude, Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI or a local server.">
+<meta property="og:url" content="https://theprime30.github.io/eveAI/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="eveAI — AI chat for Android with your own API keys">
+<meta name="twitter:description" content="eveAI is a free, open-source Android AI chat app that uses your own API keys for OpenAI, Claude, Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI or a local server.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "eveAI", "description": "eveAI is a free, open-source Android AI chat app that uses your own API keys for OpenAI, Claude, Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI or a local server.", "url": "https://theprime30.github.io/eveAI/", "inLanguage": "en", "operatingSystem": "Android 8.0 (API 26) or later", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.1", "datePublished": "2026-12-28", "downloadUrl": "https://github.com/ThePrime30/eveAI/releases/latest", "installUrl": "https://github.com/ThePrime30/eveAI/releases/latest", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "ThePrime30", "url": "https://github.com/ThePrime30", "sameAs": ["https://github.com/ThePrime30", "https://www.instagram.com/_vexo69/"]}, "sameAs": ["https://github.com/ThePrime30/eveAI"], "featureList": ["OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI (Grok)", "Custom OpenAI-compatible server (Ollama, LM Studio and others), plain HTTP allowed for local servers", "Fetch and search each provider's model list, or type a model ID", "Streaming replies with Stop and Retry", "Markdown rendering with tables, strikethrough and links", "Copy any message", "Per-chat system prompt and a default system prompt", "Temperature setting", "Chat list with rename and delete", "Keys encrypted on the device and sent only to the provider in use", "Light, dark or system theme and Material You colours (Android 12+)", "App language: English, Bengali, Hindi, Arabic, Spanish, French, Indonesian, Chinese (per-app language)", "Built-in update checker with signature-verified installs"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to pay for eveAI?", "acceptedAnswer": {"@type": "Answer", "text": "No. eveAI is free. You pay your AI provider for API usage under your own account (some providers have free tiers)."}}, {"@type": "Question", "name": "Where do I get an API key?", "acceptedAnswer": {"@type": "Answer", "text": "From your provider's developer console (for example OpenAI, Anthropic, Google AI Studio or OpenRouter). Paste it in Settings › API keys."}}, {"@type": "Question", "name": "Can I use a local model?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run an OpenAI-compatible server such as Ollama or LM Studio and set the Custom provider's base URL (for a server on your computer use its LAN address, for example http://192.168.x.x:11434/v1)."}}, {"@type": "Question", "name": "Is a key built into the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The source and the APK contain no API keys. You enter your own."}}, {"@type": "Question", "name": "Where are my chats stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only in the app's local database on your phone."}}, {"@type": "Question", "name": "Why does a model fail with an error?", "acceptedAnswer": {"@type": "Answer", "text": "The provider's error message is shown as received (for example an invalid key, an unknown model or exhausted credit). Tap Retry after fixing it."}}, {"@type": "Question", "name": "Is eveAI on the Play Store?", "acceptedAnswer": {"@type": "Answer", "text": "No. Official builds are on GitHub Releases."}}]}</script>
+<style>:root{--bg:#0a0a0c;--bg2:#121215;--card:#16161a;--line:#26252a;--tx:#f3f0ea;--mut:#a6a39c;--gold:#d9c7a2;--gold2:#b9a479}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:#fff}code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(255,255,255,.06);border-radius:6px;padding:1px 5px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(10,10,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:700}
+.brand img{border-radius:9px}
+nav.links{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:15px}
+nav.links a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;gap:6px}nav.links a:hover{color:var(--tx)}
+nav.links svg,.social svg{width:18px;height:18px;fill:currentColor}
+nav.links a.ig{color:var(--gold)}
+@media(max-width:860px){nav.links a.opt{display:none}}
+@media(max-width:700px){nav.links a:not(.ig) .lbl{display:none}}
+.hero{position:relative;overflow:hidden;padding:80px 0 64px;text-align:center}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:620px;background:radial-gradient(closest-side,rgba(217,199,162,.16),transparent);pointer-events:none}
+.hero img.logo{border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+h1{font-size:clamp(32px,5.6vw,56px);line-height:1.08;margin:28px 0 14px;letter-spacing:-.5px}
+h1 .g{background:linear-gradient(90deg,#f3f0ea,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--mut);max-width:700px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.pri{background:linear-gradient(180deg,#e6d6b3,var(--gold2));color:#141210}.btn.pri:hover{color:#000}
+.btn.sec{border:1px solid var(--line);color:var(--tx);background:var(--bg2)}.btn.sec:hover{border-color:var(--gold2)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 10px;letter-spacing:-.3px}
+h3{font-size:19px;margin:26px 0 8px}
+.sub,.prose p{color:var(--mut);max-width:780px}.sub{margin:0 0 28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.card h3{margin:0 0 8px;color:var(--gold);font-size:17px}
+ul.ticks{list-style:none;padding:0;margin:0}ul.ticks li{padding:6px 0 6px 26px;position:relative;color:var(--mut)}
+ul.ticks li:before{content:"";position:absolute;left:4px;top:13px;width:11px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+ul.ticks strong,.prose strong{color:var(--tx)}
+.how{display:grid;gap:16px}.how .card ul.ticks li{font-size:15px}
+.tbl{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{color:var(--tx)}td{color:var(--mut)}
+pre{background:#0f0f12;border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto}pre code{background:none;padding:0;color:#e9e4d8}
+ol.steps{color:var(--mut);padding-left:22px}ol.steps li{padding:4px 0}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--gold)}details[open] summary:after{content:"\2013"}
+details p{color:var(--mut);margin:0 0 16px}
+.split{display:grid;gap:32px;grid-template-columns:1fr 1fr;align-items:center}@media(max-width:820px){.split{grid-template-columns:1fr}}
+.split img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}
+.apps .card{display:flex;flex-direction:column}.apps .card p{flex:1;color:var(--mut);margin:0}.apps .card a{margin-top:14px;font-weight:600;text-decoration:none}
+.social{display:flex;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .social a{color:var(--mut);text-decoration:none;display:inline-flex;gap:6px;align-items:center}footer .social a:hover{color:var(--tx)}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./" aria-label="eveAI home">eveAI</a>
+<nav class="links" aria-label="Main">
+<a class="opt" href="#features">Features</a><a class="opt" href="#how">How it works</a><a class="opt" href="#faq">FAQ</a>
+<a href="https://github.com/ThePrime30/eveAI" rel="noopener" aria-label="eveAI on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg><span class="lbl">GitHub</span></a><a class="ig" href="https://www.instagram.com/_vexo69/" rel="noopener me" aria-label="Instagram @_vexo69"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c-2.7 0-3 0-4 .1C4.6 2.4 2.5 4.5 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.5 2.3 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.4-.2 5.6-2.3 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.4-2.3-5.6-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.4.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.3-.1-4s0-2.9.1-4C4.2 5.5 5.4 4.2 8 4.1c1-.1 1.4-.1 4-.1z"/></svg><span class="lbl">@_vexo69</span></a>
+</nav></div></header>
+<main>
+<section class="hero" style="border-top:0"><div class="wrap">
+
+<h1>eveAI — <span class="g">AI chat for Android with your own API keys</span></h1>
+<p class="lead">eveAI is an AI chat app for Android 8.0 and newer that uses your own API keys. It talks directly to OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, DeepSeek, Groq, Mistral and xAI (Grok), or to any OpenAI-compatible server such as Ollama or LM Studio.</p>
+<div class="cta">
+<a class="btn pri" href="https://github.com/ThePrime30/eveAI/releases/latest" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Download APK</a>
+<a class="btn sec" href="https://github.com/ThePrime30/eveAI" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>View on GitHub</a>
+</div>
+<p class="note">Free · No ads · No data collection · GPL-3.0 · Android 8.0 (API 26) or newer · Installs from GitHub Releases</p>
+</div></section>
+
+<section id="overview" aria-labelledby="overview-h"><div class="wrap prose">
+<h2 id="overview-h">Overview</h2>
+<p>eveAI is an AI chat app for Android 8.0 and newer that uses <strong>your own API keys</strong>. It talks directly to OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, DeepSeek, Groq, Mistral and xAI (Grok), or to any OpenAI-compatible server such as Ollama or LM Studio.</p><p>There is no eveAI account and no eveAI server: messages go straight from your phone to the provider you choose, and your chats and keys stay on the phone.</p><p>It is written in Kotlin with Jetpack Compose (Material 3) and is free and open source under GPL-3.0.</p>
+</div></section>
+
+<section id="features" aria-labelledby="features-h"><div class="wrap">
+<h2 id="features-h">Features</h2>
+<p class="sub">Everything eveAI does, grouped by category.</p>
+<div class="grid"><article class="card"><h3>Providers and models</h3><ul class="ticks"><li>OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI (Grok)</li><li>Custom OpenAI-compatible server (Ollama, LM Studio and others), plain HTTP allowed for local servers</li><li>Fetch and search each provider's model list, or type a model ID</li></ul></article><article class="card"><h3>Chat</h3><ul class="ticks"><li>Streaming replies with Stop and Retry</li><li>Markdown rendering with tables, strikethrough and links</li><li>Copy any message</li><li>Per-chat system prompt and a default system prompt</li><li>Temperature setting</li><li>Chat list with rename and delete</li></ul></article><article class="card"><h3>Privacy and settings</h3><ul class="ticks"><li>Keys encrypted on the device and sent only to the provider in use</li><li>Light, dark or system theme and Material You colours (Android 12+)</li><li>App language: English, Bengali, Hindi, Arabic, Spanish, French, Indonesian, Chinese (per-app language)</li><li>Built-in update checker with signature-verified installs</li></ul></article></div>
+</div></section>
+
+<section id="how" aria-labelledby="how-h"><div class="wrap">
+<h2 id="how-h">How it works</h2>
+<p class="sub">What happens under the hood, as implemented in the open-source code.</p>
+<div class="how"><article class="card"><h3>Providers</h3><ul class="ticks"><li>Each provider has a built-in API address and default model: OpenAI (<code>gpt-4o-mini</code>), Anthropic (<code>claude-sonnet-4-5</code>), Gemini via its OpenAI-compatible endpoint (<code>gemini-2.5-flash</code>), OpenRouter, DeepSeek, Groq, Mistral, xAI, and <strong>Custom</strong> for any OpenAI-compatible server (default <code>http://localhost:11434/v1</code>, the Ollama address; no key needed).</li><li>OpenAI-compatible providers use <code>POST /chat/completions</code> with an <code>Authorization: Bearer</code> key; Anthropic uses <code>POST /messages</code> with <code>x-api-key</code> and <code>anthropic-version</code>. OpenRouter also receives the app name and the project's GitHub URL as attribution headers.</li><li><strong>Choose model</strong> fetches the provider's <code>/models</code> list, which you can search, or you can type any model ID.</li></ul></article><article class="card"><h3>Chatting</h3><ul class="ticks"><li>Replies are streamed (Server-Sent Events) and appear as they are written; if a server ignores streaming, the full reply is shown when it arrives.</li><li>The whole conversation, with the chat's system prompt, is sent with each message. Temperature comes from Settings; for Anthropic it is limited to 0–1 with up to 8,192 output tokens, and it is left out for OpenAI reasoning models (o1, o3, o4, gpt-5) that do not accept it.</li><li><strong>Stop</strong> cancels the request immediately and keeps the text received so far; <strong>Retry</strong> runs the model again on the conversation after an error or a stop.</li><li>Replies are rendered as Markdown (with tables, strikethrough and links) by Markwon, and each message can be copied.</li></ul></article><article class="card"><h3>Storage</h3><ul class="ticks"><li>Chats are stored in a local Room (SQLite) database. Each chat remembers its provider, model and system prompt; its title comes from the first line of your first message and can be renamed.</li><li>API keys and settings are stored in EncryptedSharedPreferences (AES-256, with the key held in the Android Keystore). If the phone's keystore is broken, eveAI falls back to the app's private storage so it keeps working.</li><li>App backup is disabled, so chats and keys are not copied to cloud backups.</li></ul></article></div>
+</div></section>
+
+<section id="requirements" aria-labelledby="req-h"><div class="wrap">
+<h2 id="req-h">Requirements and permissions</h2>
+<p class="sub">Android 8.0 (API 26) or newer. Each permission and why eveAI asks for it:</p>
+<div class="tbl"><table><thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead><tbody><tr><td><strong>Internet</strong></td><td>Send your messages to the AI provider you chose, and check for updates.</td></tr><tr><td><strong>Network state</strong></td><td>Run the daily update check only when a network is available.</td></tr><tr><td><strong>Request install packages</strong></td><td>Install an eveAI update after you tap Update now and confirm.</td></tr></tbody></table></div>
+</div></section>
+
+<section id="install" aria-labelledby="install-h"><div class="wrap">
+<h2 id="install-h">Install and update</h2>
+<h3>Install</h3><ol class="steps"><li>Open the <a href="https://github.com/ThePrime30/eveAI/releases/latest" rel="noopener">latest release</a> on GitHub.</li><li>Under <strong>Assets</strong>, download <code>eveAI-v1.1.apk</code>.</li><li>Open the file on your phone. If Android asks, allow your browser or file manager to install apps.</li><li>Open eveAI. Later versions arrive through the built-in update checker.</li></ol>
+<h3>Updates</h3><ul class="ticks"><li>Once a day, when the app starts and a network is available, it makes one unauthenticated request to <code>api.github.com/repos/ThePrime30/eveAI/releases/latest</code>. You can turn this off in Settings (<strong>Auto-check for updates</strong>) and check by hand with <strong>Check for updates</strong>.</li><li>If the release is newer than the installed version, a dialog shows the version and the release notes with <strong>Update now</strong>, <strong>Later</strong> and <strong>Skip this version</strong>.</li><li><strong>Update now</strong> downloads the release's <code>.apk</code> with a progress bar. Before anything is installed, the app reads the downloaded file's signing certificate and compares it with its own. A file signed with any other key is deleted and refused.</li><li>The verified APK is handed to Android's package installer. If Android asks, allow <strong>Install unknown apps</strong> for the app; when you come back, the installation continues. Your data is kept.</li><li>Offline, or when GitHub limits requests, the automatic check stays silent and tries again on a later launch.</li></ul>
+</div></section>
+
+<section id="privacy" aria-labelledby="privacy-h"><div class="wrap prose">
+<h2 id="privacy-h">Privacy</h2>
+<p>eveAI has <strong>no analytics, no advertising SDK, no account and no eveAI server</strong>. It does not collect your data.</p><p>Your chats are stored only on your phone; your API keys are stored encrypted on your phone.</p><p>eveAI connects only to:</p><ul class="ticks"><li>The AI provider you use (or your own server), which receives your messages, the system prompt and your key for that provider. That provider's own privacy policy applies.</li><li><code>api.github.com</code> once a day for the update check (can be turned off), and GitHub for the APK when you tap Update now.</li></ul>
+</div></section>
+
+<section id="faq" aria-labelledby="faq-h"><div class="wrap">
+<h2 id="faq-h">Frequently asked questions</h2>
+<details><summary>Do I need to pay for eveAI?</summary><p>No. eveAI is free. You pay your AI provider for API usage under your own account (some providers have free tiers).</p></details><details><summary>Where do I get an API key?</summary><p>From your provider's developer console (for example OpenAI, Anthropic, Google AI Studio or OpenRouter). Paste it in Settings › API keys.</p></details><details><summary>Can I use a local model?</summary><p>Yes. Run an OpenAI-compatible server such as Ollama or LM Studio and set the Custom provider's base URL (for a server on your computer use its LAN address, for example <code>http://192.168.x.x:11434/v1</code>).</p></details><details><summary>Is a key built into the app?</summary><p>No. The source and the APK contain no API keys. You enter your own.</p></details><details><summary>Where are my chats stored?</summary><p>Only in the app's local database on your phone.</p></details><details><summary>Why does a model fail with an error?</summary><p>The provider's error message is shown as received (for example an invalid key, an unknown model or exhausted credit). Tap Retry after fixing it.</p></details><details><summary>Is eveAI on the Play Store?</summary><p>No. Official builds are on GitHub Releases.</p></details>
+</div></section>
+
+<section id="build" aria-labelledby="build-h"><div class="wrap prose">
+<h2 id="build-h">Building from source</h2>
+<p>Requirements: JDK 17 and the Android SDK (platform 35). The Gradle wrapper downloads Gradle 8.11.1.</p><pre><code>git clone https://github.com/ThePrime30/eveAI.git
+cd eveAI
+./gradlew assembleDebug            # debug APK in app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest        # JVM unit tests
+./gradlew lintRelease              # Android lint (NewApi is an error)
+./gradlew assembleRelease          # release APK (unsigned unless you add your own key)</code></pre><p><strong>Release signing keys are private and are not in this repository.</strong> An APK you build is signed with your own key (or the debug key), so it cannot update an official install: uninstall the official app first. To sign release builds with your own key, create <code>keystore.properties</code> in the project root (it is git-ignored):</p><pre><code>storeFile=/absolute/path/to/your-release.jks
+storePassword=...
+keyAlias=...
+keyPassword=...</code></pre><p>or set <code>SIGNING_STORE_FILE</code>, <code>SIGNING_STORE_PASSWORD</code>, <code>SIGNING_KEY_ALIAS</code> and <code>SIGNING_KEY_PASSWORD</code>. Without them, <code>assembleRelease</code> produces an unsigned APK.</p><p>On aarch64 Linux hosts, set <code>android.aapt2FromMavenOverride</code> to an arm64 <code>aapt2</code> in <code>~/.gradle/gradle.properties</code>. GitHub Actions (<code>.github/workflows/build.yml</code>) runs the unit tests and builds a debug APK on every push. Strings for all 8 languages are generated by <code>tools/gen_strings.py</code>.</p>
+</div></section>
+
+<section id="apps" class="apps" aria-labelledby="apps-h"><div class="wrap">
+<h2 id="apps-h">More apps by ThePrime30</h2>
+<p class="sub">Also free and open source.</p>
+<div class="grid"><article class="card"><h3>NymBrows</h3><p>Fast, private Android browser: ad and tracker blocking, translator, HLS video downloads, PiP and a liquid-glass design.</p><a href="https://github.com/ThePrime30/NymBrows" rel="noopener">NymBrows on GitHub →</a></article><article class="card"><h3>NymRec</h3><p>High-refresh-rate screen recorder: up to 144 fps through Shizuku, root or ADB, with internal audio and a floating bubble.</p><a href="https://github.com/ThePrime30/NymRec" rel="noopener">NymRec on GitHub →</a></article></div>
+</div></section>
+
+<section id="community" aria-labelledby="com-h"><div class="wrap">
+<h2 id="com-h">Feedback and contact</h2>
+<p class="sub">Questions, ideas or a bug report? Get in touch.</p>
+<div class="social"><a class="btn sec" href="https://www.instagram.com/_vexo69/" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c-2.7 0-3 0-4 .1C4.6 2.4 2.5 4.5 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.5 2.3 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.4-.2 5.6-2.3 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.4-2.3-5.6-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.4.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.3-.1-4s0-2.9.1-4C4.2 5.5 5.4 4.2 8 4.1c1-.1 1.4-.1 4-.1z"/></svg>Instagram @_vexo69</a><a class="btn sec" href="https://github.com/ThePrime30/eveAI/issues" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>GitHub Issues</a></div>
+</div></section>
+
+<section id="license" aria-labelledby="lic-h"><div class="wrap prose">
+<h2 id="lic-h">License</h2>
+<p>eveAI is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License v3.0 as published by the Free Software Foundation. See <a href="https://github.com/ThePrime30/eveAI/blob/main/LICENSE" rel="noopener">LICENSE</a>. Copyright © 2026 ThePrime30.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span>eveAI is free software under the GNU GPL-3.0. © 2026 ThePrime30. Not affiliated with Google; Android is a trademark of Google LLC.</span>
+<nav class="social" aria-label="Links"><a href="https://github.com/ThePrime30/eveAI" rel="noopener" aria-label="eveAI on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg><span class="lbl">GitHub</span></a><a class="ig" href="https://www.instagram.com/_vexo69/" rel="noopener me" aria-label="Instagram @_vexo69"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c-2.7 0-3 0-4 .1C4.6 2.4 2.5 4.5 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.5 2.3 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.4-.2 5.6-2.3 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.4-2.3-5.6-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.4.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.3-.1-4s0-2.9.1-4C4.2 5.5 5.4 4.2 8 4.1c1-.1 1.4-.1 4-.1z"/></svg><span class="lbl">@_vexo69</span></a></nav>
+</div></footer>
+</body>
+</html>
