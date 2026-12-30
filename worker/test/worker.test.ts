@@ -1,0 +1,180 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import worker, { assemble, handleChat, type Env } from "../src/index";
+import { firstStream, usable } from "../src/llm";
+import { findModel, MODELS } from "../src/models";
+import { buildMessages, systemPrompt, trimHistory } from "../src/prompt";
+import { buildQuery, normalize, search } from "../src/search";
+
+const DEVICE = "0123456789abcdef-0123";
+const enc = new TextEncoder();
+
+function streamOf(...chunks: string[]): ReadableStream<Uint8Array> {
+  return new ReadableStream({
+    start(c) {
+      for (const ch of chunks) c.enqueue(enc.encode(ch));
+      c.close();
+    },
+  });
+}
+
+function chatReq(body: unknown, headers: Record<string, string> = {}): Request {
+  return new Request("https://eveai.example/v1/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Device-Id": DEVICE, ...headers },
+    body: JSON.stringify(body),
+  });
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("search helpers", () => {
+  it("joins a short follow-up with the previous question", () => {
+    expect(buildQuery([{ role: "user", content: "Dhaka weather today" }, { role: "assistant", content: "…" }, { role: "user", content: "and tomorrow?" }]))
+      .toBe("Dhaka weather today and tomorrow?");
+    expect(buildQuery([{ role: "user", content: "Who won the 2026 FIFA World Cup final?" }])).toBe("Who won the 2026 FIFA World Cup final?");
+  });
+
+  it("drops non-http and duplicate URLs, strips tags and numbers sources", () => {
+    const s = normalize([
+      { title: "<b>A</b>", url: "https://a.example/x", snippet: "one  two" },
+      { title: "dup", url: "https://a.example/x", snippet: "" },
+      { title: "bad", url: "javascript:alert(1)", snippet: "" },
+      { title: "", url: "https://b.example/", snippet: "s" },
+    ]);
+    expect(s).toEqual([
+      { n: 1, title: "A", url: "https://a.example/x", snippet: "one two" },
+      { n: 2, title: "b.example", url: "https://b.example/", snippet: "s" },
+    ]);
+  });
+
+  it("falls back from Tavily to Brave", async () => {
+    const f = vi.fn(async (url: string | URL | Request) => {
+      if (String(url).includes("tavily")) return new Response("quota", { status: 432 });
+      return Response.json({ web: { results: [{ title: "T", url: "https://n.example/", description: "d", extra_snippets: ["e"] }] } });
+    });
+    const r = await search("q", "en", { TAVILY_API_KEY: "t", BRAVE_API_KEY: "b" }, { f: f as typeof fetch });
+    expect(r.engine).toBe("brave");
+    expect(r.sources[0].snippet).toBe("d … e");
+  });
+});
+
+describe("prompt", () => {
+  it("keeps only user/assistant text and starts with a user turn", () => {
+    const h = trimHistory([{ role: "assistant", content: "hi" }, { role: "system", content: "x" }, { role: "user", content: "q" }, { role: "user", content: 5 }]);
+    expect(h).toEqual([{ role: "user", content: "q" }]);
+  });
+
+  it("lists numbered sources and asks for citations", () => {
+    const p = systemPrompt([{ n: 1, title: "T", url: "https://u.example/", snippet: "S" }], "bn", "2026-12-30");
+    expect(p).toContain("[1] T\nhttps://u.example/\nS");
+    expect(p).toContain("বাংলা");
+    expect(p).toContain("2026-12-30");
+  });
+
+  it("folds the system prompt into the first user turn when asked", () => {
+    const h = [{ role: "user" as const, content: "q" }];
+    expect(buildMessages("SYS", h, false)[0]).toEqual({ role: "system", content: "SYS" });
+    expect(buildMessages("SYS", h, true)).toEqual([{ role: "user", content: "SYS\n\n---\n\nq" }]);
+  });
+});
+
+describe("routing", () => {
+  it("unknown model ids fall back to auto", () => {
+    expect(findModel("nope").id).toBe("auto");
+    expect(new Set(MODELS.map((m) => m.id)).size).toBe(MODELS.length);
+  });
+
+  it("never uses the Gemini free tier for EEA/CH/UK requests", () => {
+    const r = { provider: "gemini" as const, model: "gemma-4-31b-it" };
+    expect(usable(r, { GEMINI_API_KEY: "k" }, "BD")).toBe(true);
+    expect(usable(r, { GEMINI_API_KEY: "k" }, "DE")).toBe(false);
+    expect(usable(r, { GEMINI_API_KEY: "k" }, "GB")).toBe(false);
+    expect(usable(r, {}, "BD")).toBe(false);
+  });
+
+  it("falls over to the next route when one is rate limited", async () => {
+    const f = vi.fn(async (url: string | URL | Request) =>
+      String(url).includes("googleapis") ? new Response("{}", { status: 429 }) : new Response(streamOf("data: x\n\n"), { status: 200 }),
+    );
+    const { route } = await firstStream(
+      [{ provider: "gemini", model: "g" }, { provider: "groq", model: "o" }],
+      () => [{ role: "user", content: "q" }],
+      { GEMINI_API_KEY: "a", GROQ_API_KEY: "b" },
+      "BD",
+      f as typeof fetch,
+    );
+    expect(route.provider).toBe("groq");
+  });
+});
+
+describe("chat endpoint", () => {
+  it("rejects a missing or malformed device id", async () => {
+    expect((await handleChat(chatReq({}, { "X-Device-Id": "x" }), {})).status).toBe(400);
+    expect((await handleChat(new Request("https://e.example/v1/chat", { method: "POST", body: "{}" }), {})).status).toBe(400);
+  });
+
+  it("returns 429 when the device is rate limited", async () => {
+    const env: Env = { RL_DEVICE: { limit: async () => ({ success: false }) } as unknown as RateLimit };
+    const r = await handleChat(chatReq({ messages: [{ role: "user", content: "hi" }] }), env);
+    expect(r.status).toBe(429);
+  });
+
+  it("streams meta, sources, the model's chunks and done", async () => {
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", async (url: string | URL | Request, init?: RequestInit) => {
+      calls.push(String(url));
+      if (String(url).includes("tavily")) {
+        return Response.json({ results: [{ title: "News", url: "https://news.example/a", content: "Fresh fact." }] });
+      }
+      const sent = JSON.parse(String(init?.body));
+      expect(sent.messages[0].content).toContain("[1] News");
+      return new Response(streamOf('data: {"choices":[{"delta":{"content":"Hi [1]"}}]}\n\n', "data: [DONE]\n\n"), {
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    });
+    const env: Env = { TAVILY_API_KEY: "t", GEMINI_API_KEY: "g" };
+    const r = await handleChat(chatReq({ messages: [{ role: "user", content: "latest news" }], model: "auto", web: true }), env);
+    expect(r.status).toBe(200);
+    expect(r.headers.get("Content-Type")).toContain("text/event-stream");
+    const text = await r.text();
+    expect(text).toMatch(/^event: meta\ndata: \{"model":"auto","upstream":"gemini:gemma-4-31b-it","search":"tavily"\}/);
+    expect(text).toContain('event: sources\ndata: [{"n":1,"title":"News","url":"https://news.example/a","snippet":"Fresh fact."}]');
+    expect(text).toContain('"content":"Hi [1]"');
+    expect(text.trimEnd().endsWith("event: done\ndata: {}")).toBe(true);
+    expect(calls.length).toBe(2);
+  });
+
+  it("skips search when web is off", async () => {
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", async (url: string | URL | Request) => {
+      calls.push(String(url));
+      return new Response(streamOf("data: [DONE]\n\n"));
+    });
+    const r = await handleChat(chatReq({ messages: [{ role: "user", content: "hello" }], web: false }), { TAVILY_API_KEY: "t", GROQ_API_KEY: "g" });
+    const text = await r.text();
+    expect(calls.every((c) => !c.includes("tavily"))).toBe(true);
+    expect(text).toContain('"search":"off"');
+  });
+
+  it("answers 502 when no model is configured", async () => {
+    const r = await handleChat(chatReq({ messages: [{ role: "user", content: "hello" }], web: false }), {});
+    expect(r.status).toBe(502);
+  });
+
+  it("reports an interrupted upstream stream", async () => {
+    const broken = new ReadableStream<Uint8Array>({
+      pull(c) {
+        c.error(new Error("reset"));
+      },
+    });
+    const text = await new Response(assemble([enc.encode("event: meta\ndata: {}\n\n")], broken)).text();
+    expect(text).toContain("event: error");
+    expect(text.trimEnd().endsWith("event: done\ndata: {}")).toBe(true);
+  });
+
+  it("serves the model list and 404s unknown paths", async () => {
+    const m = await worker.fetch(new Request("https://e.example/v1/models"), {});
+    expect(((await m.json()) as { models: unknown[] }).models.length).toBe(MODELS.length);
+    expect((await worker.fetch(new Request("https://e.example/x"), {})).status).toBe(404);
+  });
+});

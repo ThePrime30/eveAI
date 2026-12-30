@@ -1,0 +1,172 @@
+// eveAI version 2 proxy (Cloudflare Worker).
+//
+//   POST /v1/chat    {messages, model, web, lang}  ->  text/event-stream
+//   GET  /v1/models  ->  {models:[{id,label,note}]}
+//   GET  /health     ->  ok
+//
+// Privacy: the Worker writes no logs (no console calls; observability is off in wrangler.toml), stores no
+// message, and keys rate limits by a SHA-256 hash of the device ID and of the IP, never the raw values.
+
+import { findModel, MODELS } from "./models";
+import { firstStream, type LlmEnv } from "./llm";
+import { buildMessages, systemPrompt, trimHistory } from "./prompt";
+import { buildQuery, search, type SearchEnv, type Source } from "./search";
+
+export interface Env extends LlmEnv, SearchEnv {
+  RL_DEVICE?: RateLimit;
+  RL_IP?: RateLimit;
+  RL_SEARCH?: RateLimit;
+}
+
+const MAX_BODY_BYTES = 96 * 1024;
+const DEVICE_ID = /^[A-Za-z0-9-]{16,64}$/;
+const enc = new TextEncoder();
+
+export function json(status: number, body: unknown, extra: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extra },
+  });
+}
+
+export function apiError(status: number, code: string, message: string, extra: Record<string, string> = {}): Response {
+  return json(status, { error: { code, message } }, extra);
+}
+
+export async function sha256(s: string): Promise<string> {
+  const d = await crypto.subtle.digest("SHA-256", enc.encode(s));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export function sse(event: string, data: unknown): Uint8Array {
+  return enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+}
+
+async function limited(rl: RateLimit | undefined, key: string): Promise<boolean> {
+  if (!rl) return false;
+  try {
+    return !(await rl.limit({ key })).success;
+  } catch {
+    return false;
+  }
+}
+
+/** Joins our events with the upstream SSE body: meta, sources, the model's own chunks, then done (or error). */
+export function assemble(head: Uint8Array[], upstream: ReadableStream<Uint8Array>): ReadableStream<Uint8Array> {
+  const reader = upstream.getReader();
+  let sentHead = false;
+  let finished = false;
+  return new ReadableStream<Uint8Array>({
+    async pull(ctrl) {
+      if (!sentHead) {
+        sentHead = true;
+        for (const h of head) ctrl.enqueue(h);
+        return;
+      }
+      if (finished) return;
+      try {
+        const { value, done } = await reader.read();
+        if (done) {
+          finished = true;
+          ctrl.enqueue(enc.encode("\n\n"));
+          ctrl.enqueue(sse("done", {}));
+          ctrl.close();
+          return;
+        }
+        if (value) ctrl.enqueue(value);
+      } catch {
+        finished = true;
+        ctrl.enqueue(enc.encode("\n\n"));
+        ctrl.enqueue(sse("error", { code: "upstream_interrupted", message: "The model stopped before finishing." }));
+        ctrl.enqueue(sse("done", {}));
+        ctrl.close();
+      }
+    },
+    cancel(reason) {
+      return reader.cancel(reason);
+    },
+  });
+}
+
+export async function handleChat(req: Request, env: Env, cache?: Cache): Promise<Response> {
+  const device = req.headers.get("X-Device-Id") ?? "";
+  if (!DEVICE_ID.test(device)) return apiError(400, "bad_device", "Missing or invalid X-Device-Id.");
+
+  const len = Number(req.headers.get("Content-Length") ?? "0");
+  if (len > MAX_BODY_BYTES) return apiError(413, "too_large", "Conversation too long. Start a new chat.");
+  const text = await req.text();
+  if (text.length > MAX_BODY_BYTES) return apiError(413, "too_large", "Conversation too long. Start a new chat.");
+
+  const deviceKey = await sha256(`d:${device}`);
+  const ipKey = await sha256(`i:${req.headers.get("CF-Connecting-IP") ?? ""}`);
+  if ((await limited(env.RL_DEVICE, deviceKey)) || (await limited(env.RL_IP, ipKey))) {
+    return apiError(429, "rate_limited", "Too many messages. Wait a minute and try again.", { "Retry-After": "60" });
+  }
+
+  let body: { messages?: unknown; model?: unknown; web?: unknown; lang?: unknown };
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return apiError(400, "bad_json", "Invalid request.");
+  }
+  const history = trimHistory(body.messages);
+  if (!history.length || history[history.length - 1].role !== "user") return apiError(400, "no_question", "Send a message first.");
+  const model = findModel(typeof body.model === "string" ? body.model : undefined);
+  const lang = body.lang === "bn" ? "bn" : "en";
+  let web = body.web !== false;
+
+  let sources: Source[] = [];
+  let engine = "off";
+  let notice: string | undefined;
+  if (web) {
+    if (await limited(env.RL_SEARCH, deviceKey)) {
+      web = false;
+      notice = "search_rate_limited";
+    } else {
+      const q = buildQuery(history);
+      const r = await search(q, lang, env, { cache, cacheKey: await sha256(`q:${lang}:${q.toLowerCase()}`) });
+      sources = r.sources;
+      engine = r.engine;
+      if (!sources.length) notice = "search_unavailable";
+    }
+  }
+
+  const system = systemPrompt(sources, lang, new Date().toISOString().slice(0, 10), notice === "search_unavailable");
+  const country = (req as Request & { cf?: { country?: string } }).cf?.country;
+  let started;
+  try {
+    started = await firstStream(model.routes, (r) => buildMessages(system, history, !!r.foldSystem), env, country);
+  } catch (e) {
+    const status = (e as { status?: number }).status;
+    if (status === 429) return apiError(429, "busy", "The free models are busy right now. Try again in a minute.", { "Retry-After": "60" });
+    return apiError(502, "upstream_unavailable", "No model is available right now. Try again shortly.");
+  }
+
+  const head = [
+    sse("meta", { model: model.id, upstream: `${started.route.provider}:${started.route.model}`, search: engine, ...(notice ? { notice } : {}) }),
+    sse("sources", sources),
+  ];
+  return new Response(assemble(head, started.stream), {
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const { pathname } = new URL(req.url);
+    if (pathname === "/health" || pathname === "/") return new Response("ok", { headers: { "Cache-Control": "no-store" } });
+    if (pathname === "/v1/models" && req.method === "GET") {
+      return json(200, { models: MODELS.map(({ id, label, note }) => ({ id, label, note })) }, { "Cache-Control": "public, max-age=3600" });
+    }
+    if (pathname === "/v1/chat") {
+      if (req.method !== "POST") return apiError(405, "method", "Use POST.");
+      const cache = typeof caches !== "undefined" ? (caches as unknown as { default: Cache }).default : undefined;
+      return handleChat(req, env, cache);
+    }
+    return apiError(404, "not_found", "Not found.");
+  },
+} satisfies ExportedHandler<Env>;

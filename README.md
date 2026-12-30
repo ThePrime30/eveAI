@@ -2,15 +2,21 @@
 
 **eveAI: free AI answers from open-weight models, with live web sources.**
 
-**Website:** https://theprime30.github.io/eveAI/ · [Download the latest APK](https://github.com/ThePrime30/eveAI/releases/latest) · Instagram [@_vexo69](https://www.instagram.com/_vexo69/) · X [@xos71](https://x.com/xos71) · Email xos71@hotmail.com
+**eveAI version 2** (Free AI, No API key needed). Nothing to set up.
+
+**Website:** https://theprime30.github.io/eveAI/ · [Download eveAI version 2](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk) · Instagram [@_vexo69](https://www.instagram.com/_vexo69/) · X [@xos71](https://x.com/xos71) · Email xos71@hotmail.com
 
 **Topics:** `android` `ai` `llm` `open-weight` `gemma` `web-search` `bangla` `open-source` `kotlin` `jetpack-compose`
 
 ## Overview
 
 eveAI version 2 is a free AI assistant for Android 8.0 and newer. Ask anything in English or Bangla: eveAI searches
-the web, answers with a free open-weight model (Gemma 4, gpt-oss, GLM, Nemotron) and shows numbered sources you can
-tap. There is no account, nothing to pay and **no API key to enter**: the keys live only on the eveAI server.
+the web, answers with a free open-weight model on Cloudflare Workers AI (Gemma-SEA-LION 27B, Gemma 4 26B, Llama 4 Scout) and
+shows numbered sources you can tap. There is no account, nothing to pay and **no API key to enter**: the keys live
+only on the eveAI server.
+
+eveAI is a free service with fair-use limits: up to 8 messages a minute per phone, and web search is limited
+(free search quota). When the search quota is used up, eveAI says so and answers without search.
 
 It is written in Kotlin with Jetpack Compose (Material 3) and is free and open source under GPL-3.0.
 
@@ -23,9 +29,9 @@ _Screenshots coming soon._
 ## How it works
 
 ```
-phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web search (Tavily / Brave): top 5 snippets
-                                                     └─▶ open-weight model (Gemma 4 on Google's Gemini API,
-                                                         Cloudflare Workers AI, OpenRouter or Groq)
+phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web search (Tavily): top 5 snippets
+                                                     └─▶ open-weight model on Cloudflare Workers AI
+                                                         (optional fallbacks: Gemini API, OpenRouter, Groq)
       ◀── answer streamed word by word, with numbered sources
 ```
 
@@ -42,7 +48,8 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 - Streaming answers with Stop and Try again
 - Live web search with source chips and tappable citations
 - Free open-weight models, Auto or your choice
-- English and Bangla answers; app in English, Bengali, Hindi, Arabic, Spanish, French, Indonesian, Chinese
+- English and Bangla answers; app in English and Bengali (Hindi, Arabic, Spanish, French, Indonesian and Chinese
+  partly translated)
 - Copy and Share, Markdown with tables
 - Chat history on the phone only, with rename, delete and Delete all chats
 - Light, dark or system theme and Material You colours (Android 12+)
@@ -57,12 +64,14 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 
 ## Install
 
-1. Open the [latest release](https://github.com/ThePrime30/eveAI/releases/latest) on GitHub.
-2. Under **Assets**, download `eveAI-version-2.apk`.
+1. Download [`eveAI-version-2.apk`](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk)
+   (or open the [latest release](https://github.com/ThePrime30/eveAI/releases/latest) and pick it under **Assets**).
+   SHA-256: `a7673d1b20fe642c03356ca9c0420a1d705c521c148141b2532d6161619e1caf`
+2. It installs as an update over eveAI v1.1 (API): same package and signing key.
 3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.
 4. Open eveAI and read the privacy notice. Later versions arrive through the built-in update checker.
 
-Updating from eveAI 1.x keeps your chats. The API keys and provider settings that 1.x stored are deleted on first start, because version 2 no longer uses them.
+Updating from eveAI v1.1 (API) keeps your chats. The API keys and provider settings that 1.x stored are deleted on first start, because version 2 no longer uses them.
 
 ## Privacy
 
@@ -71,24 +80,26 @@ eveAI has **no analytics, no advertising SDK and no account**.
 - Your chats are stored only on your phone (app backup is off).
 - To answer, your question and the last messages of the chat go to the eveAI server (Cloudflare). The server keeps
   no logs and stores nothing; rate limits use a hashed random install ID, not your identity.
-- The server sends the question to a web search service (Tavily or Brave) and to the model provider. **On its free
-  tier, Google (Gemini API) may use questions and answers to improve its products, and people may review them.**
-  Don't share passwords, health or money details, or anything private. Users in the EEA, Switzerland and the UK are
-  never sent to Google's free tier.
+- The server sends the question to a web search service (Tavily or Brave) and to the model provider, which is
+  Cloudflare Workers AI by default. The server can also fall back to Google's Gemini API, OpenRouter or Groq if they
+  are configured; **on its free tier, Google (Gemini API) may use questions and answers to improve its products, and
+  people may review them.** Users in the EEA, Switzerland and the UK are never sent to Google's free tier.
+  Don't share passwords, health or money details, or anything private.
 - eveAI is for people aged 18 and over. Answers can be wrong; check the sources.
 - `api.github.com` once a day for the update check (can be turned off), and GitHub for the APK when you tap Update now.
 
 ## FAQ
 
 **Is eveAI free?**  
-Yes. It uses free tiers of open-weight model and search services. When they are busy, eveAI asks you to wait a minute.
+Yes. It uses free tiers of open-weight model and search services, so there are daily limits and a fair-use limit
+of 8 messages a minute. When they are busy, eveAI asks you to wait a minute.
 
 **Do I need an API key?**  
 No. The app contains no keys and never asks for one.
 
 **Why is web search sometimes skipped?**  
-Free search is limited. When it is unavailable or you have searched a lot in one minute, eveAI says so and answers
-from the model alone.
+Free search is limited (a monthly quota, and 3 searches a minute per phone). When search is unavailable or the
+quota is reached, eveAI says so and answers from the model alone.
 
 **Where are my chats stored?**  
 Only in the app's local database on your phone.

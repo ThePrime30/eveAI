@@ -2,10 +2,14 @@
 
 All notable changes to eveAI. From version 2, releases are named "eveAI version N" (tag `vN`).
 
-## eveAI version 2 - unreleased (versionName 2, versionCode 3)
+## eveAI version 2 (Free AI, No API key needed) - 2026-12-30 (versionName 2, versionCode 3, tag v2)
 ### Added
-- Free answers with live web search: the app talks to the eveAI server (Cloudflare Worker), which searches the web
-  (Tavily / Brave) and streams an answer from a free open-weight model (Gemma 4, gpt-oss, GLM, Nemotron).
+- Free answers with live web search, no API key and nothing to set up: the app talks to the eveAI server
+  (Cloudflare Worker), which searches the web (Tavily) and streams an answer from a free open-weight model on
+  Cloudflare Workers AI (Gemma-SEA-LION v4 27B, Gemma 4 26B, Llama 4 Scout).
+- Fair-use limits: 8 messages a minute per phone, 3 web searches a minute, and a limited free search quota.
+  When search is unavailable, the answer says so and comes from the model alone.
+- Server source in `worker/`.
 - Numbered citations [1] linked to their pages, source chips, and a Web switch under the message box.
 - Model picker (Auto or a specific model), answer language (same as question / English / Bangla).
 - Share an answer with its sources; Delete all chats; first-start privacy notice (also in Settings › Privacy).
@@ -16,7 +20,7 @@ All notable changes to eveAI. From version 2, releases are named "eveAI version 
 - Plain-HTTP traffic is no longer allowed.
 - The About screen and update dialog say "eveAI version N".
 
-## [1.1] - 2026-12-28 (versionCode 2)
+## [1.1] eveAI v1.1 (API) - 2026-12-28 (versionCode 2)
 ### Added
 - Update checker: once a day on launch (only when online), eveAI asks GitHub for the latest release and offers it
   with the release notes. "Update now" downloads the APK with progress, verifies that it is signed with the same

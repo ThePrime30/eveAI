@@ -1,0 +1,49 @@
+# eveAI version 2 proxy. Deploy: see README.md.
+name = "eveai"
+# account_id: set CLOUDFLARE_ACCOUNT_ID or let `wrangler login` pick your account (kept out of the repo).
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No request logs, traces or Logpush: user messages must never be recorded.
+logpush = false
+[observability]
+enabled = false
+
+# Cloudflare Workers AI (free 10,000 Neurons/day) — fallback model and default for EEA/CH/UK users.
+[ai]
+binding = "AI"
+
+[vars]
+# Shown to OpenRouter as the app's referer.
+APP_REFERER = "https://github.com/ThePrime30/eveAI"
+
+# Per-device and per-IP limits (approximate, per Cloudflare location). namespace_id: any integer unique in your account.
+[[ratelimits]]
+name = "RL_DEVICE"
+namespace_id = "3101"
+  [ratelimits.simple]
+  limit = 8
+  period = 60
+
+[[ratelimits]]
+name = "RL_IP"
+namespace_id = "3102"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# Web searches per device: the free search quota (~2,000/month) is the scarcest resource.
+[[ratelimits]]
+name = "RL_SEARCH"
+namespace_id = "3103"
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
+# Secrets (set with `npx wrangler secret put NAME`, never in this file):
+#   GEMINI_API_KEY      optional, Google AI Studio key (Gemma 4, free tier); Workers AI (binding AI) is the primary model
+#   TAVILY_API_KEY      Tavily search (set in the dashboard; without it answers say search is unavailable) (1,000 free searches/month)
+#   BRAVE_API_KEY       optional, Brave Search ($5 free credit/month, card needed)
+#   OPENROUTER_API_KEY  optional, OpenRouter :free models
+#   GROQ_API_KEY        optional, Groq free plan (100 requests/day)
