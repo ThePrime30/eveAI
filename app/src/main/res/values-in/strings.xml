@@ -13,18 +13,8 @@
     <string name="send">Kirim</string>
     <string name="message_hint">Pesan</string>
     <string name="empty_title">Apa yang bisa saya bantu hari ini?</string>
-    <string name="empty_hint">Pilih penyedia dan model, lalu mulai mengobrol.</string>
-    <string name="no_key">Belum ada kunci API untuk %1$s. Tambahkan di Pengaturan.</string>
-    <string name="open_settings">Buka Pengaturan</string>
-    <string name="system_prompt">Prompt sistem</string>
-    <string name="system_prompt_hint">Instruksi opsional untuk asisten</string>
     <string name="model">Model</string>
-    <string name="provider">Penyedia</string>
     <string name="choose_model">Pilih model</string>
-    <string name="fetch_models">Ambil model</string>
-    <string name="search_or_type">Cari atau ketik ID model</string>
-    <string name="no_models">Belum ada model. Ketik ID secara manual atau ambil daftarnya.</string>
-    <string name="loading">Memuat…</string>
     <string name="error">Kesalahan</string>
     <string name="appearance">Tampilan</string>
     <string name="theme_system">Sistem</string>
@@ -33,15 +23,7 @@
     <string name="dynamic_color">Warna dinamis (Android 12+)</string>
     <string name="language">Bahasa</string>
     <string name="language_system">Bawaan sistem</string>
-    <string name="api_keys">Kunci API</string>
-    <string name="api_key">Kunci API</string>
-    <string name="base_url">URL dasar</string>
-    <string name="chat_defaults">Bawaan obrolan</string>
-    <string name="temperature">Suhu: %1$s</string>
-    <string name="default_system_prompt">Prompt sistem bawaan</string>
     <string name="about">Tentang</string>
-    <string name="version">Versi %1$s</string>
-    <string name="keys_note">Kunci disimpan terenkripsi di perangkat ini dan hanya dikirim ke penyedia yang Anda gunakan.</string>
     <string name="rename_chat">Ganti nama obrolan</string>
     <string name="title">Judul</string>
     <string name="delete_chat_q">Hapus obrolan ini?</string>
@@ -49,7 +31,5 @@
     <string name="menu">Menu</string>
     <string name="you">Anda</string>
     <string name="assistant">Asisten</string>
-    <string name="use_model">Gunakan model ini</string>
     <string name="theme">Tema</string>
-    <string name="about_text">eveAI menjalankan model AI dengan kunci API Anda sendiri.</string>
 </resources>

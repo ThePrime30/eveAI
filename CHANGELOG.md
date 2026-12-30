@@ -1,6 +1,20 @@
 # Changelog
 
-All notable changes to eveAI. Versions follow `MAJOR.MINOR.PATCH`; tags are `vX.Y.Z`.
+All notable changes to eveAI. From version 2, releases are named "eveAI version N" (tag `vN`).
+
+## eveAI version 2 - unreleased (versionName 2, versionCode 3)
+### Added
+- Free answers with live web search: the app talks to the eveAI server (Cloudflare Worker), which searches the web
+  (Tavily / Brave) and streams an answer from a free open-weight model (Gemma 4, gpt-oss, GLM, Nemotron).
+- Numbered citations [1] linked to their pages, source chips, and a Web switch under the message box.
+- Model picker (Auto or a specific model), answer language (same as question / English / Bangla).
+- Share an answer with its sources; Delete all chats; first-start privacy notice (also in Settings › Privacy).
+### Removed
+- Bring-your-own-key providers, the API key fields, the custom server address, temperature and system prompt.
+  Keys and provider settings saved by 1.x are deleted on first start; chats are kept (database migrated 1 → 2).
+### Changed
+- Plain-HTTP traffic is no longer allowed.
+- The About screen and update dialog say "eveAI version N".
 
 ## [1.1] - 2026-12-28 (versionCode 2)
 ### Added

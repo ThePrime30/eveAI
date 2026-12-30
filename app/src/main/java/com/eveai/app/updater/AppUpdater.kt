@@ -126,9 +126,9 @@ object AppUpdater {
                 when (val res = fetchLatest()) {
                     is Fetch.Ok -> {
                         prefs(ctx).edit().putLong(KEY_LAST, System.currentTimeMillis()).apply()
-                        if (!handle(ctx, res.release, manual = true)) toast(ctx, "$APP_NAME is up to date (v$versionName)")
+                        if (!handle(ctx, res.release, manual = true)) toast(ctx, "You have the latest: eveAI version $versionName")
                     }
-                    Fetch.NoReleases -> toast(ctx, "$APP_NAME is up to date (v$versionName)")
+                    Fetch.NoReleases -> toast(ctx, "You have the latest: eveAI version $versionName")
                     Fetch.RateLimited -> toast(ctx, "GitHub is busy right now. Try again later.")
                     is Fetch.Failed -> toast(ctx, "Couldn't check for updates")
                 }
@@ -147,7 +147,7 @@ object AppUpdater {
         if (forced) p.edit().putString(KEY_CACHED, r.toCacheJson()).apply() else p.edit().remove(KEY_CACHED).apply()
         if (!forced && !manual && p.getString(KEY_SKIPPED, null) == r.tag) return false
         if (r.apkUrl == null) {
-            if (manual) toast(ctx, "${r.displayTag} is out, but it has no APK yet")
+            if (manual) toast(ctx, "eveAI version ${r.tag.trim().removePrefix("v").removePrefix("V")} is out, but it has no APK yet")
             if (!forced) return manual
         }
         show(r, forced)

@@ -13,18 +13,8 @@
     <string name="send">إرسال</string>
     <string name="message_hint">رسالة</string>
     <string name="empty_title">كيف يمكنني مساعدتك اليوم؟</string>
-    <string name="empty_hint">اختر مزوّدًا ونموذجًا ثم ابدأ المحادثة.</string>
-    <string name="no_key">لا يوجد مفتاح API لـ %1$s. أضفه في الإعدادات.</string>
-    <string name="open_settings">فتح الإعدادات</string>
-    <string name="system_prompt">موجّه النظام</string>
-    <string name="system_prompt_hint">تعليمات اختيارية للمساعد</string>
     <string name="model">النموذج</string>
-    <string name="provider">المزوّد</string>
     <string name="choose_model">اختيار النموذج</string>
-    <string name="fetch_models">جلب النماذج</string>
-    <string name="search_or_type">ابحث أو اكتب معرّف النموذج</string>
-    <string name="no_models">لم يتم تحميل نماذج. اكتب المعرّف يدويًا أو اجلب القائمة.</string>
-    <string name="loading">جارٍ التحميل…</string>
     <string name="error">خطأ</string>
     <string name="appearance">المظهر</string>
     <string name="theme_system">النظام</string>
@@ -33,15 +23,7 @@
     <string name="dynamic_color">ألوان ديناميكية (Android 12+)</string>
     <string name="language">اللغة</string>
     <string name="language_system">افتراضي النظام</string>
-    <string name="api_keys">مفاتيح API</string>
-    <string name="api_key">مفتاح API</string>
-    <string name="base_url">عنوان URL الأساسي</string>
-    <string name="chat_defaults">إعدادات المحادثة</string>
-    <string name="temperature">درجة الحرارة: %1$s</string>
-    <string name="default_system_prompt">موجّه النظام الافتراضي</string>
     <string name="about">حول</string>
-    <string name="version">الإصدار %1$s</string>
-    <string name="keys_note">تُخزَّن المفاتيح مشفّرة على هذا الجهاز وتُرسل فقط إلى المزوّد الذي تستخدمه.</string>
     <string name="rename_chat">إعادة تسمية المحادثة</string>
     <string name="title">العنوان</string>
     <string name="delete_chat_q">حذف هذه المحادثة؟</string>
@@ -49,7 +31,5 @@
     <string name="menu">القائمة</string>
     <string name="you">أنت</string>
     <string name="assistant">المساعد</string>
-    <string name="use_model">استخدام هذا النموذج</string>
     <string name="theme">السمة</string>
-    <string name="about_text">يشغّل eveAI نماذج الذكاء الاصطناعي بمفاتيح API الخاصة بك.</string>
 </resources>

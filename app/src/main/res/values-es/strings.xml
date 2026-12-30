@@ -13,18 +13,8 @@
     <string name="send">Enviar</string>
     <string name="message_hint">Mensaje</string>
     <string name="empty_title">¿En qué puedo ayudarte hoy?</string>
-    <string name="empty_hint">Elige un proveedor y un modelo y empieza a chatear.</string>
-    <string name="no_key">No hay clave API para %1$s. Añádela en Ajustes.</string>
-    <string name="open_settings">Abrir ajustes</string>
-    <string name="system_prompt">Prompt del sistema</string>
-    <string name="system_prompt_hint">Instrucciones opcionales para el asistente</string>
     <string name="model">Modelo</string>
-    <string name="provider">Proveedor</string>
     <string name="choose_model">Elegir modelo</string>
-    <string name="fetch_models">Obtener modelos</string>
-    <string name="search_or_type">Busca o escribe un ID de modelo</string>
-    <string name="no_models">No hay modelos cargados. Escribe un ID manualmente u obtén la lista.</string>
-    <string name="loading">Cargando…</string>
     <string name="error">Error</string>
     <string name="appearance">Apariencia</string>
     <string name="theme_system">Sistema</string>
@@ -33,15 +23,7 @@
     <string name="dynamic_color">Color dinámico (Android 12+)</string>
     <string name="language">Idioma</string>
     <string name="language_system">Predeterminado del sistema</string>
-    <string name="api_keys">Claves API</string>
-    <string name="api_key">Clave API</string>
-    <string name="base_url">URL base</string>
-    <string name="chat_defaults">Valores del chat</string>
-    <string name="temperature">Temperatura: %1$s</string>
-    <string name="default_system_prompt">Prompt del sistema predeterminado</string>
     <string name="about">Acerca de</string>
-    <string name="version">Versión %1$s</string>
-    <string name="keys_note">Las claves se guardan cifradas en este dispositivo y solo se envían al proveedor que uses.</string>
     <string name="rename_chat">Renombrar chat</string>
     <string name="title">Título</string>
     <string name="delete_chat_q">¿Eliminar este chat?</string>
@@ -49,7 +31,5 @@
     <string name="menu">Menú</string>
     <string name="you">Tú</string>
     <string name="assistant">Asistente</string>
-    <string name="use_model">Usar este modelo</string>
     <string name="theme">Tema</string>
-    <string name="about_text">eveAI ejecuta modelos de IA con tus propias claves API.</string>
 </resources>

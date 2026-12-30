@@ -29,8 +29,14 @@ android {
         applicationId = "com.eveai.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "2" // shown to users as "eveAI version 2"
+        // The eveAI server (Cloudflare Worker, see worker/README.md). The app holds no API keys; it only knows this URL.
+        // Build with -PeveEndpoint=https://eveai.<subdomain>.workers.dev
+        val endpoint = (project.findProperty("eveEndpoint") as String?)?.trim()?.ifBlank { null }
+            ?: "https://eveai.YOUR-SUBDOMAIN.workers.dev"
+        require(endpoint.startsWith("https://") && !endpoint.contains('"')) { "eveEndpoint must be an https:// URL" }
+        buildConfigField("String", "EVE_ENDPOINT", "\"$endpoint\"")
         resourceConfigurations += listOf("en", "bn", "hi", "ar", "es", "fr", "in", "zh")
     }
     signingConfigs {
@@ -59,7 +65,7 @@ android {
         abortOnError = true
         checkReleaseBuilds = true
         error += setOf("NewApi", "InlinedApi")
-        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "MissingTranslation")
     }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
 }

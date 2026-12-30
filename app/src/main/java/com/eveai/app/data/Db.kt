@@ -21,6 +21,8 @@ data class Message(
     val role: String,
     val content: String,
     val createdAt: Long = System.currentTimeMillis(),
+    /** JSON list of the web sources an answer cites (eveAI version 2); null for older messages. */
+    val sources: String? = null,
 )
 
 @Dao
@@ -37,15 +39,25 @@ interface ChatDao {
     @Query("DELETE FROM messages WHERE convId = :id") suspend fun deleteMessages(id: Long)
     @Query("DELETE FROM conversations WHERE id = :id") suspend fun deleteConversationRow(id: Long)
     @Transaction suspend fun deleteConversation(id: Long) { deleteMessages(id); deleteConversationRow(id) }
+    @Query("DELETE FROM messages") suspend fun deleteAllMessages()
+    @Query("DELETE FROM conversations") suspend fun deleteAllConversations()
+    @Transaction suspend fun deleteAll() { deleteAllMessages(); deleteAllConversations() }
 }
 
-@Database(entities = [Conversation::class, Message::class], version = 1, exportSchema = false)
+/** Version 2 (eveAI version 2) adds the nullable `sources` column; chats from v1.x are kept. */
+val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
+    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE messages ADD COLUMN sources TEXT")
+    }
+}
+
+@Database(entities = [Conversation::class, Message::class], version = 2, exportSchema = false)
 abstract class AppDb : RoomDatabase() {
     abstract fun dao(): ChatDao
     companion object {
         @Volatile private var inst: AppDb? = null
         fun get(ctx: Context): AppDb = inst ?: synchronized(this) {
-            inst ?: Room.databaseBuilder(ctx.applicationContext, AppDb::class.java, "eveai.db").build().also { inst = it }
+            inst ?: Room.databaseBuilder(ctx.applicationContext, AppDb::class.java, "eveai.db").addMigrations(MIGRATION_1_2).build().also { inst = it }
         }
     }
 }

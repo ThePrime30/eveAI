@@ -94,9 +94,9 @@ fun UpdateHost(style: UpdateDialogStyle = defaultUpdateDialogStyle()) {
                     }
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Update available ${s.release.displayTag}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                        Text("Update available: eveAI version ${s.release.tag.trim().removePrefix("v").removePrefix("V")}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                         val size = s.release.apkSize.takeIf { it > 0 }?.let { " · ${mb(it)}" }.orEmpty()
-                        Text("You have v${BuildConfig.VERSION_NAME}$size", style = MaterialTheme.typography.bodySmall,
+                        Text("You have eveAI version ${BuildConfig.VERSION_NAME}$size", style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

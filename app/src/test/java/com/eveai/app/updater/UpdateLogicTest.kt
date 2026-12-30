@@ -106,6 +106,15 @@ class UpdateLogicTest {
         assertFalse(UpdatePolicy.isForced(min, "1.5.2"))
     }
 
+    @Test fun versionTwoNamingWorksWithV1Updater() {
+        // eveAI version 2 is released as tag "v2" with versionName "2"; v1.1 installs must see it as newer.
+        val two = ReleaseParser.parse(json("v2", "", "eveAI-version-2.apk" to "https://h/a.apk"))!!
+        assertTrue(UpdatePolicy.isNewer(two, "1.1", 2))
+        assertFalse(UpdatePolicy.isNewer(two, "2", 3))
+        val next = ReleaseParser.parse(json("v2.1", "", "a.apk" to "https://h/a.apk"))!!
+        assertTrue(UpdatePolicy.isNewer(next, "2", 3))
+    }
+
     @Test fun stripsMarkdown() {
         val body = """
             ## What's new
