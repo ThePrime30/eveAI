@@ -6,11 +6,11 @@
 
 **Website:** https://theprime30.github.io/eveAI/ · [Download eveAI version 2](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk) · Instagram [@_vexo69](https://www.instagram.com/_vexo69/) · X [@xos71](https://x.com/xos71) · Email xos71@hotmail.com
 
-**Topics:** `android` `ai` `llm` `open-weight` `gemma` `web-search` `bangla` `open-source` `kotlin` `jetpack-compose`
+**Topics:** `android` `ai` `llm` `open-weight` `gemma` `web-search` `open-source` `kotlin` `jetpack-compose`
 
 ## Overview
 
-eveAI version 2 is a free AI assistant for Android 8.0 and newer. Ask anything in English or Bangla: eveAI searches
+eveAI version 2 is a free AI assistant for Android 8.0 and newer. Ask anything: eveAI searches
 the web, answers with a free open-weight model on Cloudflare Workers AI (Gemma-SEA-LION 27B, Gemma 4 26B, Llama 4 Scout) and
 shows numbered sources you can tap. There is no account, nothing to pay and **no API key to enter**: the keys live
 only on the eveAI server.
@@ -40,7 +40,7 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 - **Web** switch under the message box: on, the answer is based on live web results and cites them as [1], [2]…
   (tap a number or a source chip to open the page); off, the model answers alone, which is quicker.
 - **Model picker** (tap the model name at the top): Auto picks the best free model available; you can also choose one.
-- Answers follow the language you write in, or always English / Bangla (Settings › Answer language).
+- Answers follow the language you write in, or a fixed answer language you pick (Settings › Answer language).
 - Copy or Share an answer together with its source list.
 
 ## Features
@@ -48,8 +48,7 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 - Streaming answers with Stop and Try again
 - Live web search with source chips and tappable citations
 - Free open-weight models, Auto or your choice
-- English and Bangla answers; app in English and Bengali (Hindi, Arabic, Spanish, French, Indonesian and Chinese
-  partly translated)
+- Answers in the language you write in; app interface available in several languages
 - Copy and Share, Markdown with tables
 - Chat history on the phone only, with rename, delete and Delete all chats
 - Light, dark or system theme and Material You colours (Android 12+)

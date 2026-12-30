@@ -17,7 +17,7 @@ app ──POST /v1/chat──▶ Worker ──▶ Tavily (or Brave) search      
 Workers AI is the primary provider and needs no API key (it is a binding, `[ai] binding = "AI"` in `wrangler.toml`).
 **Auto** tries, in order:
 
-1. `@cf/aisingapore/gemma-sea-lion-v4-27b-it` (Gemma-SEA-LION v4 27B, fast, good Bangla)
+1. `@cf/aisingapore/gemma-sea-lion-v4-27b-it` (Gemma-SEA-LION v4 27B, fast, strong multilingual answers)
 2. `@cf/google/gemma-4-26b-a4b-it` (Gemma 4 26B A4B, thinking turned off)
 3. `@cf/meta/llama-4-scout-17b-16e-instruct` (Llama 4 Scout)
 4. Gemini API / OpenRouter / Groq, only when the matching secret is set.

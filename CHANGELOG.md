@@ -11,7 +11,7 @@ All notable changes to eveAI. From version 2, releases are named "eveAI version 
   When search is unavailable, the answer says so and comes from the model alone.
 - Server source in `worker/`.
 - Numbered citations [1] linked to their pages, source chips, and a Web switch under the message box.
-- Model picker (Auto or a specific model), answer language (same as question / English / Bangla).
+- Model picker (Auto or a specific model), answer language (same as the question, or a fixed language).
 - Share an answer with its sources; Delete all chats; first-start privacy notice (also in Settings › Privacy).
 ### Removed
 - Bring-your-own-key providers, the API key fields, the custom server address, temperature and system prompt.
