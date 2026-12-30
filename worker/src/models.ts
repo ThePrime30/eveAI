@@ -91,6 +91,15 @@ export const MODELS: PublicModel[] = [
   },
 ];
 
+/**
+ * Routes for a request with a photo. Both accept OpenAI-style image_url parts with a data: URL (vision=true in
+ * /ai/models/search, schemas checked 2026-12-30). Gemma 4 26B (thinking off) first: about 8 neurons for a one-photo
+ * math answer versus about 38 for Llama 4 Scout. Gemma-SEA-LION has no vision.
+ */
+export function visionRoutes(modelId: string): Route[] {
+  return modelId === "llama-4-scout" ? [WAI_SCOUT, WAI_GEMMA_26B] : [WAI_GEMMA_26B, WAI_SCOUT];
+}
+
 export function findModel(id: string | undefined): PublicModel {
   return MODELS.find((m) => m.id === id) ?? MODELS[0];
 }

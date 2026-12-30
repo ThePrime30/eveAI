@@ -29,7 +29,7 @@ android {
         applicationId = "com.eveai.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
+        versionCode = 5
         versionName = "2" // shown to users as "eveAI version 2"
         // The eveAI server (Cloudflare Worker, see worker/README.md). The app holds no API keys; it only knows this URL.
         // Build with -PeveEndpoint=https://eveai.<subdomain>.workers.dev

@@ -50,6 +50,7 @@ Set in `wrangler.toml` (`[[ratelimits]]`, approximate, per Cloudflare location):
 - 8 messages per minute per device (`RL_DEVICE`)
 - 30 messages per minute per IP (`RL_IP`)
 - 3 web searches per minute per device (`RL_SEARCH`)
+- 3 photo questions per minute per device (`RL_IMAGE`)
 
 ## Deploy
 
@@ -105,6 +106,13 @@ event: done
 data: {}
 ```
 
+**Photos.** The latest user message may carry one photo, as `"image":"data:image/jpeg;base64,…"` on the message
+or as OpenAI-style content parts (`[{"type":"text","text":"…"},{"type":"image_url","image_url":{"url":"data:…"}}]`).
+JPEG, PNG or WebP data URLs only, at most 1,500,000 characters (`413 image_too_large`; malformed: `400 bad_image`;
+over the photo limit: `429 image_rate_limited`). A photo question skips web search and goes to a vision model on
+Workers AI: Gemma 4 26B A4B (thinking off), then Llama 4 Scout 17B. A photo with no text gets the prompt
+"Explain this image and solve any problems in it." Earlier photos in the chat are not re-sent.
+
 Workers AI chunks look like `data: {"response":"…"}`, OpenAI-style providers send
 `data: {"choices":[{"delta":{"content":"…"}}]}`; the app reads both. `meta.notice` may be `search_unavailable`
 or `search_rate_limited`. Errors before streaming are JSON `{"error":{"code","message"}}` with 400/413/429/502.
@@ -113,7 +121,7 @@ or `search_rate_limited`. Errors before streaming are JSON `{"error":{"code","me
 ## Privacy
 
 - No logs: no `console` calls, `[observability] enabled = false`, `logpush = false`.
-- Nothing is stored. Rate limits are keyed by SHA-256 of the device ID and of the IP.
+- Nothing is stored, photos included: a photo is passed to the model in memory and dropped. Rate limits are keyed by SHA-256 of the device ID and of the IP.
 - The question goes to the search engine and the model provider (Cloudflare Workers AI by default).
 - If the optional Gemini API fallback is configured: **its free tier lets Google use prompts and answers to improve
   its products (human reviewers may read them)**; the app's privacy notice says so. Gemini's terms allow only paid

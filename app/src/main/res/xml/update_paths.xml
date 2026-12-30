@@ -3,4 +3,6 @@
     <!-- AppUpdater downloads to filesDir/updates (getExternalFilesDir on Android 6). -->
     <files-path name="updates" path="updates/" />
     <external-files-path name="updates_ext" path="updates/" />
+    <!-- Camera captures for photo questions (deleted right after they are read). -->
+    <cache-path name="photos" path="photos/" />
 </paths>

@@ -3,6 +3,7 @@ import worker, { assemble, handleChat, type Env } from "../src/index";
 import { firstStream, usable } from "../src/llm";
 import { findModel, MODELS } from "../src/models";
 import { buildMessages, systemPrompt, trimHistory } from "../src/prompt";
+import { DEFAULT_IMAGE_PROMPT, MAX_IMAGE_CHARS, takeImage, textOf } from "../src/image";
 import { buildQuery, normalize, search } from "../src/search";
 
 const DEVICE = "0123456789abcdef-0123";
@@ -176,5 +177,79 @@ describe("chat endpoint", () => {
     const m = await worker.fetch(new Request("https://e.example/v1/models"), {});
     expect(((await m.json()) as { models: unknown[] }).models.length).toBe(MODELS.length);
     expect((await worker.fetch(new Request("https://e.example/x"), {})).status).toBe(404);
+  });
+});
+
+const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+
+function fakeAi(calls: { model: string; input: Record<string, unknown> }[], fail: string[] = []): Ai {
+  return {
+    run: async (model: string, input: Record<string, unknown>) => {
+      calls.push({ model, input });
+      if (fail.includes(model)) throw Object.assign(new Error("down"), { status: 503 });
+      return streamOf('data: {"response":"x = 6"}\n\n', "data: [DONE]\n\n");
+    },
+  } as unknown as Ai;
+}
+
+describe("photos", () => {
+  it("finds a photo in the image field or in content parts, only on the latest user message", () => {
+    expect(takeImage([{ role: "user", content: "q", image: PNG }]).image).toBe(PNG);
+    expect(takeImage([{ role: "user", content: [{ type: "text", text: "q" }, { type: "image_url", image_url: { url: PNG } }] }]).image).toBe(PNG);
+    expect(takeImage([{ role: "user", content: "a", image: PNG }, { role: "assistant", content: "b" }])).toEqual({});
+    expect(takeImage([{ role: "user", content: "q" }])).toEqual({});
+    expect(takeImage([{ role: "user", content: "q", image: "https://x.example/a.jpg" }]).error).toBe("bad_image");
+    expect(takeImage([{ role: "user", content: "q", image: "data:image/png;base64,ab$cd" }]).error).toBe("bad_image");
+    expect(takeImage([{ role: "user", content: "q", image: "data:image/jpeg;base64," + "A".repeat(MAX_IMAGE_CHARS) }]).error).toBe("image_too_large");
+    expect(textOf([{ type: "text", text: "a" }, { type: "image_url" }, { type: "text", text: "b" }])).toBe("a\nb");
+  });
+
+  it("puts the photo on the latest user turn as content parts", () => {
+    const m = buildMessages("SYS", [{ role: "user", content: "a" }, { role: "assistant", content: "b" }, { role: "user", content: "c" }], false, PNG);
+    expect(m[3]).toEqual({ role: "user", content: [{ type: "text", text: "c" }, { type: "image_url", image_url: { url: PNG } }] });
+    expect(m[1]).toEqual({ role: "user", content: "a" });
+  });
+
+  it("sends a photo to the vision model, with the default prompt and no web search", async () => {
+    const calls: { model: string; input: Record<string, unknown> }[] = [];
+    const fetched: string[] = [];
+    vi.stubGlobal("fetch", async (url: string | URL | Request) => { fetched.push(String(url)); return new Response("{}"); });
+    const r = await handleChat(chatReq({ messages: [{ role: "user", content: "", image: PNG }], model: "auto", web: true }), { AI: fakeAi(calls), TAVILY_API_KEY: "t" });
+    expect(r.status).toBe(200);
+    const text = await r.text();
+    expect(text).toContain('"upstream":"workersai:@cf/google/gemma-4-26b-a4b-it","search":"off"');
+    expect(fetched).toEqual([]);
+    const msgs = calls[0].input.messages as { role: string; content: unknown }[];
+    expect(msgs[0].content).toContain("never LaTeX");
+    expect(msgs[1].content).toEqual([{ type: "text", text: DEFAULT_IMAGE_PROMPT }, { type: "image_url", image_url: { url: PNG } }]);
+    expect(calls[0].input.chat_template_kwargs).toEqual({ enable_thinking: false });
+  });
+
+  it("falls back to Llama 4 Scout and keeps text-only turns on the normal models", async () => {
+    const calls: { model: string; input: Record<string, unknown> }[] = [];
+    const ai = fakeAi(calls, ["@cf/google/gemma-4-26b-a4b-it"]);
+    const r = await handleChat(chatReq({ messages: [{ role: "user", content: "what is this?", image: PNG }], web: false }), { AI: ai });
+    expect(await r.text()).toContain("workersai:@cf/meta/llama-4-scout-17b-16e-instruct");
+    calls.length = 0;
+    const t = await handleChat(chatReq({ messages: [{ role: "user", content: "hello" }], web: false }), { AI: fakeAi(calls) });
+    expect(t.status).toBe(200);
+    expect(calls[0].model).toBe("@cf/aisingapore/gemma-sea-lion-v4-27b-it");
+    expect(typeof (calls[0].input.messages as { content: unknown }[])[1].content).toBe("string");
+  });
+
+  it("rejects bad, oversized and rate-limited photos with clear errors", async () => {
+    const ai = fakeAi([]);
+    const bad = await handleChat(chatReq({ messages: [{ role: "user", content: "q", image: "data:text/plain;base64,AAAA" }] }), { AI: ai });
+    expect(bad.status).toBe(400);
+    expect(((await bad.json()) as { error: { code: string } }).error.code).toBe("bad_image");
+    const big = await handleChat(chatReq({ messages: [{ role: "user", content: "q", image: "data:image/jpeg;base64," + "A".repeat(MAX_IMAGE_CHARS + 8) }] }), { AI: ai });
+    expect(big.status).toBe(413);
+    expect(((await big.json()) as { error: { code: string } }).error.code).toBe("image_too_large");
+    const env: Env = { AI: ai, RL_IMAGE: { limit: async () => ({ success: false }) } as unknown as RateLimit };
+    const lim = await handleChat(chatReq({ messages: [{ role: "user", content: "q", image: PNG }] }), env);
+    expect(lim.status).toBe(429);
+    expect(((await lim.json()) as { error: { code: string } }).error.code).toBe("image_rate_limited");
+    // the photo limit does not apply to text questions
+    expect((await handleChat(chatReq({ messages: [{ role: "user", content: "q" }], web: false }), env)).status).toBe(200);
   });
 });

@@ -1,6 +1,8 @@
 package com.eveai.app
 
 import android.app.Application
+import android.graphics.Bitmap
+import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -31,6 +33,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** A short note about the last answer, such as "web search unavailable". */
     val notice = MutableStateFlow<String?>(null)
 
+    /** The photo attached in the message box (not sent yet), with its preview. */
+    data class Attached(val photo: Photo, val preview: Bitmap?)
+    val attached = MutableStateFlow<Attached?>(null)
+    /** True while a picked photo is being read and shrunk. */
+    val preparing = MutableStateFlow(false)
+    /** The full photo of the latest photo message, kept in memory only, so Try again can resend it. */
+    private var lastPhoto: Pair<Long, Photo>? = null
+
     val models = MutableStateFlow(EveConfig.fallbackModels)
     private var job: Job? = null
 
@@ -47,19 +57,47 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun select(id: Long?) { stop(); currentId.value = id; error.value = null; notice.value = null }
 
+    /** Reads a photo from the picker or the camera and attaches it to the message box. */
+    fun attach(uri: Uri) {
+        if (preparing.value) return
+        preparing.value = true
+        error.value = null
+        viewModelScope.launch {
+            try {
+                val p = Photos.prepare(getApplication(), uri)
+                attached.value = Attached(p, withContext(Dispatchers.Default) { Photos.decodeThumb(p.thumbBase64) })
+            } catch (e: PhotoException) {
+                error.value = e.code
+            } catch (e: Exception) {
+                error.value = "photo_unreadable"
+            } finally {
+                Photos.clearCaptures(getApplication())
+                preparing.value = false
+            }
+        }
+    }
+
+    fun removePhoto() { attached.value = null }
+
+    /** Shows an error for a photo that could not be taken or picked (for example, no camera app). */
+    fun photoError(code: String) { error.value = code }
+
     fun send(text: String) {
-        if (text.isBlank() || streaming.value != null) return
+        val photo = attached.value?.photo
+        if ((text.isBlank() && photo == null) || streaming.value != null || preparing.value) return
         error.value = null; notice.value = null
         if (!EveConfig.isConfigured) { error.value = NOT_CONFIGURED; return }
+        val content = text.trim().ifEmpty { Photos.DEFAULT_PROMPT }
+        attached.value = null
         job = viewModelScope.launch {
             var id = currentId.value
             if (id == null) {
-                id = dao.insertConversation(
-                    Conversation(title = text.trim().lineSequence().first().take(48), provider = "eve", model = settings.value.model)
-                )
+                val title = if (text.isBlank()) "Photo" else text.trim().lineSequence().first().take(48)
+                id = dao.insertConversation(Conversation(title = title, provider = "eve", model = settings.value.model))
                 currentId.value = id
             }
-            dao.insertMessage(Message(convId = id, role = "user", content = text.trim()))
+            val mid = dao.insertMessage(Message(convId = id, role = "user", content = content, image = photo?.thumbBase64))
+            if (photo != null) lastPhoto = mid to photo
             dao.touch(id)
             generate(id)
         }
@@ -75,11 +113,20 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun generate(id: Long) {
         val s = settings.value
-        val history = dao.messagesNow(id).map { it.role to it.content }
-        val body = EveClient.body(s.model, s.web, answerLang(), history)
+        val msgs = dao.messagesNow(id)
+        val last = msgs.lastOrNull()
+        // Only the latest user message carries its photo; earlier photo messages are sent as text marked [Photo].
+        val image = if (last?.role == "user" && last.image != null)
+            lastPhoto?.takeIf { it.first == last.id }?.second?.dataUrl ?: "data:image/jpeg;base64," + last.image
+        else null
+        val history = msgs.map { m ->
+            m.role to (if (m.image != null && m !== last) "[Photo] ${m.content}" else m.content)
+        }
+        val body = EveClient.body(s.model, s.web, answerLang(), history, image)
         val sb = StringBuilder()
         var sources = emptyList<Source>()
-        streaming.value = Streaming(searching = s.web)
+        // The server answers photo questions without web search.
+        streaming.value = Streaming(searching = s.web && image == null)
         try {
             EveClient.chat(s.deviceId, body) { ev ->
                 when (ev) {
@@ -120,11 +167,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun stop() { job?.cancel(); job = null }
 
     fun deleteConversation(id: Long) = viewModelScope.launch {
-        if (currentId.value == id) select(null)
+        if (currentId.value == id) { select(null); lastPhoto = null }
         dao.deleteConversation(id)
     }
 
-    fun deleteAllChats() = viewModelScope.launch { select(null); dao.deleteAll() }
+    fun deleteAllChats() = viewModelScope.launch { select(null); lastPhoto = null; dao.deleteAll() }
 
     fun rename(id: Long, title: String) = viewModelScope.launch { dao.rename(id, title.trim().ifBlank { "…" }) }
 

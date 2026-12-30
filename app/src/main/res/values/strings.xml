@@ -61,6 +61,16 @@
     <string name="err_busy">The free models are busy right now. Try again in a minute.</string>
     <string name="err_unavailable">No model is available right now. Try again shortly.</string>
     <string name="err_too_long">This chat is too long. Start a new chat.</string>
+    <string name="err_image_too_large">This photo is too large. Choose a smaller photo.</string>
+    <string name="err_image_rate">Too many photos at once. Wait a minute and try again.</string>
+    <string name="err_bad_image">This photo could not be read. Try another photo.</string>
+    <string name="err_no_camera">No camera app was found. Choose a photo instead.</string>
+    <string name="attach_photo">Add a photo</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="take_photo">Take photo</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="photo">Photo</string>
+    <string name="preparing_photo">Preparing photo…</string>
     <string name="err_generic">Something went wrong (%1$s). Try again.</string>
     <string name="notice_search_unavailable">Web search wasn’t available, so this answer is from the model alone.</string>
     <string name="notice_search_limited">Web search is paused for a minute, so this answer is from the model alone.</string>

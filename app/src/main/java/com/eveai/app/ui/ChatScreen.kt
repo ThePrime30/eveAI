@@ -1,6 +1,15 @@
 package com.eveai.app.ui
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import android.widget.TextView
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -41,6 +50,8 @@ import com.eveai.app.R
 import com.eveai.app.data.Citations
 import com.eveai.app.data.Conversation
 import com.eveai.app.data.EveModel
+import com.eveai.app.data.Message
+import com.eveai.app.data.Photos
 import com.eveai.app.data.Source
 import com.eveai.app.data.parseSources
 import io.noties.markwon.Markwon
@@ -63,6 +74,19 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
     val notice by vm.notice.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val models by vm.models.collectAsStateWithLifecycle()
+    val attached by vm.attached.collectAsStateWithLifecycle()
+    val preparing by vm.preparing.collectAsStateWithLifecycle()
+    val ctx = LocalContext.current
+    // Android Photo Picker: no storage permission. Camera: the camera app writes into our cache through the
+    // FileProvider; the app does not declare the CAMERA permission, so none is needed.
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(vm::attach) }
+    var captureUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        val u = captureUri
+        if (ok && u != null) vm.attach(u)
+        captureUri = null
+    }
+    var photoMenu by remember { mutableStateOf(false) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     var showModel by remember { mutableStateOf(false) }
@@ -150,7 +174,7 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(messages, key = { it.id }) { m ->
-                    if (m.role == "user") UserBubble(m.content)
+                    if (m.role == "user") UserBubble(m)
                     else AssistantMessage(m.content, remember(m.sources) { parseSources(m.sources) }, streaming = false, searching = false)
                 }
                 streaming?.let { s ->
@@ -216,7 +240,45 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
                             shape = CircleShape,
                         )
                     }
+                    if (attached != null || preparing) Box(Modifier.padding(start = 6.dp, top = 6.dp, bottom = 2.dp).size(72.dp)) {
+                        val prev = attached?.preview
+                        Box(
+                            Modifier.align(Alignment.BottomStart).size(64.dp).clip(RoundedCornerShape(14.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (prev != null) Image(prev.asImageBitmap(), stringResource(R.string.photo), Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                            else CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+                        }
+                        if (attached != null) Surface(
+                            onClick = { vm.removePhoto() }, shape = CircleShape,
+                            color = MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.85f),
+                            modifier = Modifier.align(Alignment.TopEnd).size(24.dp),
+                        ) {
+                            Icon(Icons.Default.Close, stringResource(R.string.remove_photo), Modifier.padding(4.dp),
+                                tint = MaterialTheme.colorScheme.inverseOnSurface)
+                        }
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box {
+                            IconButton({ photoMenu = true }, enabled = !preparing) {
+                                Icon(AddPhotoIcon, stringResource(R.string.attach_photo))
+                            }
+                            DropdownMenu(photoMenu, { photoMenu = false }) {
+                                DropdownMenuItem({ Text(stringResource(R.string.choose_photo)) }, {
+                                    photoMenu = false
+                                    pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                }, leadingIcon = { Icon(GalleryIcon, null) })
+                                DropdownMenuItem({ Text(stringResource(R.string.take_photo)) }, {
+                                    photoMenu = false
+                                    val u = runCatching { Photos.captureUri(ctx) }.getOrNull()
+                                    if (u == null) vm.photoError("photo_unreadable")
+                                    else try { captureUri = u; takePhoto.launch(u) } catch (e: ActivityNotFoundException) {
+                                        captureUri = null; vm.photoError("no_camera")
+                                    }
+                                }, leadingIcon = { Icon(CameraIcon, null) })
+                            }
+                        }
                         TextField(
                             input, { input = it }, Modifier.weight(1f),
                             placeholder = { Text(stringResource(R.string.message_hint)) },
@@ -232,7 +294,8 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
                         if (streaming != null) {
                             FilledTonalIconButton({ vm.stop() }, Modifier.size(48.dp)) { Icon(StopIcon, stringResource(R.string.stop)) }
                         } else {
-                            FilledIconButton({ vm.send(input); if (input.isNotBlank()) input = "" }, Modifier.size(48.dp), enabled = input.isNotBlank()) {
+                            val canSend = (input.isNotBlank() || attached != null) && !preparing
+                            FilledIconButton({ if (canSend) { vm.send(input); input = "" } }, Modifier.size(48.dp), enabled = canSend) {
                                 Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.send))
                             }
                         }
@@ -267,16 +330,38 @@ private fun errorText(code: String): String = when (code) {
     "busy" -> stringResource(R.string.err_busy)
     "upstream_unavailable", "upstream_interrupted", "upstream" -> stringResource(R.string.err_unavailable)
     "too_large" -> stringResource(R.string.err_too_long)
+    "image_too_large" -> stringResource(R.string.err_image_too_large)
+    "image_rate_limited" -> stringResource(R.string.err_image_rate)
+    "bad_image", "photo_unreadable" -> stringResource(R.string.err_bad_image)
+    "no_camera" -> stringResource(R.string.err_no_camera)
     else -> stringResource(R.string.err_generic, code)
 }
 
 @Composable
-private fun UserBubble(text: String) {
+private fun UserBubble(m: Message) {
+    // The thumbnail is decoded once per message (cached), synchronously, so the bubble has its final size on
+    // first layout and never resizes while scrolling.
+    val thumb = remember(m.id, m.image) { m.image?.let { Photos.thumbFor(m.id, it) } }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         Surface(
             color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(20.dp, 20.dp, 4.dp, 20.dp),
             modifier = Modifier.widthIn(max = 320.dp),
-        ) { Markdown(text, Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) }
+        ) {
+            Column(horizontalAlignment = Alignment.End) {
+                if (m.image != null) {
+                    val ratio = thumb?.let { (it.width.toFloat() / it.height).coerceIn(0.5f, 2f) } ?: 1f
+                    Box(
+                        Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp).width(220.dp).aspectRatio(ratio)
+                            .clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (thumb != null) Image(thumb.asImageBitmap(), stringResource(R.string.photo), Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        else Text("[${stringResource(R.string.photo)}]", style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+                Markdown(m.content, Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+            }
+        }
     }
 }
 

@@ -1,7 +1,7 @@
 // Upstream calls. Each returns a streaming SSE body on success, or throws so the next route is tried.
 // The Worker never parses the stream: it pipes bytes through, which keeps CPU time near zero.
 
-import type { ChatMessage } from "./prompt";
+import type { UpstreamMessage } from "./prompt";
 import { GEMINI_PAID_ONLY, type ProviderId, type Route } from "./models";
 
 export interface LlmEnv {
@@ -33,7 +33,7 @@ export function usable(route: Route, env: LlmEnv, country: string | undefined): 
   return !!env[OPENAI_COMPAT[route.provider].key];
 }
 
-export async function callRoute(route: Route, messages: ChatMessage[], env: LlmEnv, f: typeof fetch = fetch): Promise<ReadableStream> {
+export async function callRoute(route: Route, messages: UpstreamMessage[], env: LlmEnv, f: typeof fetch = fetch): Promise<ReadableStream> {
   if (route.provider === "workersai") {
     const out = (await env.AI!.run(route.model as Parameters<Ai["run"]>[0], {
       messages,
@@ -69,7 +69,7 @@ export async function callRoute(route: Route, messages: ChatMessage[], env: LlmE
 /** Tries the routes in order; returns the first stream that starts, with the route that produced it. */
 export async function firstStream(
   routes: Route[],
-  build: (r: Route) => ChatMessage[],
+  build: (r: Route) => UpstreamMessage[],
   env: LlmEnv,
   country: string | undefined,
   f: typeof fetch = fetch,

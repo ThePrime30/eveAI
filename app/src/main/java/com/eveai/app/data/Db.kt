@@ -23,6 +23,8 @@ data class Message(
     val createdAt: Long = System.currentTimeMillis(),
     /** JSON list of the web sources an answer cites (eveAI version 2); null for older messages. */
     val sources: String? = null,
+    /** Small JPEG thumbnail (Base64) of a photo the user sent (version 3); the full photo is never kept. */
+    val image: String? = null,
 )
 
 @Dao
@@ -51,13 +53,20 @@ val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
     }
 }
 
-@Database(entities = [Conversation::class, Message::class], version = 2, exportSchema = false)
+/** Version 3 adds the nullable `image` column (photo thumbnail). */
+val MIGRATION_2_3 = object : androidx.room.migration.Migration(2, 3) {
+    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE messages ADD COLUMN image TEXT")
+    }
+}
+
+@Database(entities = [Conversation::class, Message::class], version = 3, exportSchema = false)
 abstract class AppDb : RoomDatabase() {
     abstract fun dao(): ChatDao
     companion object {
         @Volatile private var inst: AppDb? = null
         fun get(ctx: Context): AppDb = inst ?: synchronized(this) {
-            inst ?: Room.databaseBuilder(ctx.applicationContext, AppDb::class.java, "eveai.db").addMigrations(MIGRATION_1_2).build().also { inst = it }
+            inst ?: Room.databaseBuilder(ctx.applicationContext, AppDb::class.java, "eveai.db").addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { inst = it }
         }
     }
 }

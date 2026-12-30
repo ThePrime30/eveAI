@@ -2,6 +2,17 @@
 
 All notable changes to eveAI. From version 2, releases are named "eveAI version N" (tag `vN`).
 
+## eveAI version 2 - photo update (versionName 2, versionCode 5) - unreleased
+### Added
+- Ask about a photo: a photo button in the message box opens the Android Photo Picker (no storage permission) or
+  the camera app (no camera permission). The photo is shrunk to at most 1280 px and JPEG-compressed before it is
+  sent, previewed in the box with a remove button, and shown in your message. Send it with or without a question
+  ("Explain this image and solve any problems in it." when empty).
+- Server: photo questions go to a vision model (Gemma 4 26B, then Llama 4 Scout) without web search; photos are
+  limited in size and to 3 a minute per phone, and are never stored or logged.
+### Changed
+- Chat history keeps only a small thumbnail of each photo you sent (database migrated 2 → 3).
+
 ## eveAI version 2 (Free AI, No API key needed) - 2026-12-30 (versionName 2, versionCode 4, tag v2)
 ### Added
 - Contact links in Settings (X, Instagram, email).

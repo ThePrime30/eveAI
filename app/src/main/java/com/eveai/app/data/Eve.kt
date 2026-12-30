@@ -137,10 +137,18 @@ object EveClient {
         return EveException(e?.optString("code").orEmpty().ifBlank { "http_$status" }, e?.optString("message").orEmpty(), status)
     }
 
-    /** Request body for one turn; at most the last 12 messages are sent. */
-    fun body(model: String, web: Boolean, lang: String, history: List<Pair<String, String>>): String {
+    /**
+     * Request body for one turn; at most the last 12 messages are sent. [image] (a data: URL) goes on the last
+     * message, which must be the user's; the server never stores it.
+     */
+    fun body(model: String, web: Boolean, lang: String, history: List<Pair<String, String>>, image: String? = null): String {
         val msgs = JSONArray()
-        history.takeLast(12).forEach { (r, c) -> msgs.put(JSONObject().put("role", r).put("content", c)) }
+        val tail = history.takeLast(12)
+        tail.forEachIndexed { i, (r, c) ->
+            val o = JSONObject().put("role", r).put("content", c)
+            if (image != null && i == tail.lastIndex && r == "user") o.put("image", image)
+            msgs.put(o)
+        }
         return JSONObject().put("model", model).put("web", web).put("lang", lang).put("messages", msgs).toString()
     }
 

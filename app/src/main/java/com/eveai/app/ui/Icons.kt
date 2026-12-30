@@ -58,3 +58,19 @@ val GlobeIcon: ImageVector = svgIcon("globe",
 
 val ChatLangIcon: ImageVector = svgIcon("chat",
     "M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-8l-5 4v-4h-1a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2z" to 1.8f)
+
+/** Attach a photo: a picture frame with a sun and hills, and a small plus. */
+val AddPhotoIcon: ImageVector = svgIcon("add_photo",
+    "M13 4h-7a2.5 2.5 0 0 0 -2.5 2.5v11a2.5 2.5 0 0 0 2.5 2.5h11a2.5 2.5 0 0 0 2.5 -2.5v-6" to 1.8f,
+    "M4 17l4.5 -4.5l3 3l2 -2l5.5 5" to 1.8f,
+    "M9 7.2a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0 -3z" to 0f,
+    "M19 2.5v6M16 5.5h6" to 1.8f)
+
+val CameraIcon: ImageVector = svgIcon("camera",
+    "M4.5 7.5h3l1.6 -2.5h5.8l1.6 2.5h3a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1 -1.5 1.5h-15a1.5 1.5 0 0 1 -1.5 -1.5v-9a1.5 1.5 0 0 1 1.5 -1.5z" to 1.8f,
+    "M12 9.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0 -7z" to 1.8f)
+
+val GalleryIcon: ImageVector = svgIcon("gallery",
+    "M6 4h12a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1 -2.5 2.5h-12a2.5 2.5 0 0 1 -2.5 -2.5v-11a2.5 2.5 0 0 1 2.5 -2.5z" to 1.8f,
+    "M4 17l4.5 -4.5l3 3l2 -2l6 6" to 1.8f,
+    "M15.5 7.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0 -3z" to 0f)

@@ -41,6 +41,14 @@ namespace_id = "3103"
   limit = 3
   period = 60
 
+# Photo questions per device (vision requests cost more model quota than text).
+[[ratelimits]]
+name = "RL_IMAGE"
+namespace_id = "3104"
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
 # Secrets (set with `npx wrangler secret put NAME`, never in this file):
 #   GEMINI_API_KEY      optional, Google AI Studio key (Gemma 4, free tier); Workers AI (binding AI) is the primary model
 #   TAVILY_API_KEY      Tavily search (set in the dashboard; without it answers say search is unavailable) (1,000 free searches/month)

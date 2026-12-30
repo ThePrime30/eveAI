@@ -1,13 +1,16 @@
 // eveAI version 2 proxy (Cloudflare Worker).
 //
 //   POST /v1/chat    {messages, model, web, lang}  ->  text/event-stream
+//                    The latest user message may carry one photo: {"role":"user","content":"...","image":"data:image/jpeg;base64,..."}
+//                    or OpenAI-style content parts. Photo requests go to a vision model and skip web search.
 //   GET  /v1/models  ->  {models:[{id,label,note}]}
 //   GET  /health     ->  ok
 //
 // Privacy: the Worker writes no logs (no console calls; observability is off in wrangler.toml), stores no
 // message, and keys rate limits by a SHA-256 hash of the device ID and of the IP, never the raw values.
 
-import { findModel, MODELS } from "./models";
+import { findModel, MODELS, visionRoutes } from "./models";
+import { flattenForImage, MAX_IMAGE_CHARS, takeImage } from "./image";
 import { firstStream, type LlmEnv } from "./llm";
 import { buildMessages, systemPrompt, trimHistory } from "./prompt";
 import { buildQuery, search, type SearchEnv, type Source } from "./search";
@@ -16,9 +19,13 @@ export interface Env extends LlmEnv, SearchEnv {
   RL_DEVICE?: RateLimit;
   RL_IP?: RateLimit;
   RL_SEARCH?: RateLimit;
+  RL_IMAGE?: RateLimit;
 }
 
 const MAX_BODY_BYTES = 96 * 1024;
+/** A request with a photo may be this much bigger. */
+const MAX_PHOTO_BODY_BYTES = MAX_BODY_BYTES + MAX_IMAGE_CHARS + 1024;
+const PHOTO_TOO_LARGE = "Photo too large. Choose a smaller photo.";
 const DEVICE_ID = /^[A-Za-z0-9-]{16,64}$/;
 const enc = new TextEncoder();
 
@@ -93,9 +100,9 @@ export async function handleChat(req: Request, env: Env, cache?: Cache): Promise
   if (!DEVICE_ID.test(device)) return apiError(400, "bad_device", "Missing or invalid X-Device-Id.");
 
   const len = Number(req.headers.get("Content-Length") ?? "0");
-  if (len > MAX_BODY_BYTES) return apiError(413, "too_large", "Conversation too long. Start a new chat.");
+  if (len > MAX_PHOTO_BODY_BYTES) return apiError(413, "image_too_large", PHOTO_TOO_LARGE);
   const text = await req.text();
-  if (text.length > MAX_BODY_BYTES) return apiError(413, "too_large", "Conversation too long. Start a new chat.");
+  if (text.length > MAX_PHOTO_BODY_BYTES) return apiError(413, "image_too_large", PHOTO_TOO_LARGE);
 
   const deviceKey = await sha256(`d:${device}`);
   const ipKey = await sha256(`i:${req.headers.get("CF-Connecting-IP") ?? ""}`);
@@ -109,11 +116,20 @@ export async function handleChat(req: Request, env: Env, cache?: Cache): Promise
   } catch {
     return apiError(400, "bad_json", "Invalid request.");
   }
-  const history = trimHistory(body.messages);
+  const photo = takeImage(body.messages);
+  if (photo.error === "image_too_large") return apiError(413, "image_too_large", PHOTO_TOO_LARGE);
+  if (photo.error) return apiError(400, "bad_image", "This photo could not be read. Try another photo.");
+  const image = photo.image;
+  if (text.length - (image?.length ?? 0) > MAX_BODY_BYTES) return apiError(413, "too_large", "Conversation too long. Start a new chat.");
+  if (image && (await limited(env.RL_IMAGE, deviceKey))) {
+    return apiError(429, "image_rate_limited", "Too many photos. Wait a minute and try again.", { "Retry-After": "60" });
+  }
+  const history = trimHistory(image ? flattenForImage(body.messages as unknown[]) : body.messages);
   if (!history.length || history[history.length - 1].role !== "user") return apiError(400, "no_question", "Send a message first.");
   const model = findModel(typeof body.model === "string" ? body.model : undefined);
   const lang = body.lang === "bn" ? "bn" : "en";
-  let web = body.web !== false;
+  // A photo question is about the photo: no web search (saves the scarce search quota).
+  let web = body.web !== false && !image;
 
   let sources: Source[] = [];
   let engine = "off";
@@ -131,11 +147,12 @@ export async function handleChat(req: Request, env: Env, cache?: Cache): Promise
     }
   }
 
-  const system = systemPrompt(sources, lang, new Date().toISOString().slice(0, 10), notice === "search_unavailable");
+  const system = systemPrompt(sources, lang, new Date().toISOString().slice(0, 10), notice === "search_unavailable", !!image);
   const country = (req as Request & { cf?: { country?: string } }).cf?.country;
   let started;
   try {
-    started = await firstStream(model.routes, (r) => buildMessages(system, history, !!r.foldSystem), env, country);
+    const routes = image ? visionRoutes(model.id) : model.routes;
+    started = await firstStream(routes, (r) => buildMessages(system, history, !!r.foldSystem, image), env, country);
   } catch (e) {
     const status = (e as { status?: number }).status;
     if (status === 429) return apiError(429, "busy", "The free models are busy right now. Try again in a minute.", { "Retry-After": "60" });
