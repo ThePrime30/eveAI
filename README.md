@@ -69,7 +69,7 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 
 1. Download [`eveAI-version-2.apk`](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk)
    (or open the [latest release](https://github.com/ThePrime30/eveAI/releases/latest) and pick it under **Assets**).
-   SHA-256: `7da5927041b1755c0a5d67b6a6f8ed1d65e883360eba8e6e50c9b4a1ed68e82e`
+   SHA-256: `e28c6a7cac05f46de5adabfb19249762013b50e4f5954b7e3b76671e777e1dd0`
 2. It installs as an update over eveAI v1.1 (API): same package and signing key.
 3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.
 4. Open eveAI and read the privacy notice. Later versions arrive through the built-in update checker.
