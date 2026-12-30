@@ -55,7 +55,9 @@ object Photos {
     suspend fun prepare(ctx: Context, uri: Uri): Photo = withContext(Dispatchers.IO) {
         val cr = ctx.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: throw PhotoException("photo_unreadable")
+        // A bounds-only decode always returns null by design; only a missing stream is a failure.
+        val stream = try { cr.openInputStream(uri) } catch (e: Exception) { null } ?: throw PhotoException("photo_unreadable")
+        stream.use { BitmapFactory.decodeStream(it, null, bounds) }
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw PhotoException("photo_unreadable")
         val opts = BitmapFactory.Options().apply { inSampleSize = PhotoSizing.sampleSize(bounds.outWidth, bounds.outHeight, MAX_SIDE) }
         val decoded = try {
