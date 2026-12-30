@@ -29,7 +29,7 @@ android {
         applicationId = "com.eveai.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
+        versionCode = 4
         versionName = "2" // shown to users as "eveAI version 2"
         // The eveAI server (Cloudflare Worker, see worker/README.md). The app holds no API keys; it only knows this URL.
         // Build with -PeveEndpoint=https://eveai.<subdomain>.workers.dev
@@ -86,6 +86,7 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("dev.chrisbanes.haze:haze:1.1.1")
     implementation("io.noties.markwon:core:4.6.2")
     implementation("io.noties.markwon:ext-strikethrough:4.6.2")
     implementation("io.noties.markwon:ext-tables:4.6.2")

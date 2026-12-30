@@ -133,6 +133,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setAnswerLang(l: Int) { prefs.setAnswerLang(l); refresh() }
     fun setTheme(t: Int) { prefs.setTheme(t); refresh() }
     fun setDynamic(d: Boolean) { prefs.setDynamic(d); refresh() }
+    fun setAccent(c: Int) { prefs.setAccent(c); refresh() }
+    fun setAmoled(a: Boolean) { prefs.setAmoled(a); refresh() }
+    fun setGlassStyle(g: Int) { prefs.setGlassStyle(g); refresh() }
+    fun setGlassIntensity(i: Float) { prefs.setGlassIntensity(i); refresh() }
+    fun setCornerRadius(r: Int) { prefs.setCornerRadius(r); refresh() }
     fun acceptPrivacy() { prefs.setPrivacyAccepted(); refresh() }
 
     companion object {

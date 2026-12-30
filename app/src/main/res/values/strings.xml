@@ -65,4 +65,36 @@
     <string name="notice_search_unavailable">Web search wasn’t available, so this answer is from the model alone.</string>
     <string name="notice_search_limited">Web search is paused for a minute, so this answer is from the model alone.</string>
     <string name="privacy_link">Read the privacy notice</string>
+    <!-- Contact links (English; other languages fall back to these) -->
+    <string name="contact">Contact</string>
+    <string name="follow_us">Follow us</string>
+    <string name="contact_x" translatable="false">X  @xos71</string>
+    <string name="contact_instagram" translatable="false">Instagram  @_vexo69</string>
+    <string name="contact_email" translatable="false">Email  xos71@hotmail.com</string>
+    <string name="contact_no_app">No app found to open this</string>
+    <!-- Appearance (NymBrows-style options) -->
+    <string name="material_you">Material You colors</string>
+    <string name="material_you_hint">Use colors from your wallpaper</string>
+    <string name="amoled">AMOLED black</string>
+    <string name="amoled_hint">Pure black background in dark theme</string>
+    <string name="accent_color">Accent color</string>
+    <string name="accent_color_off">Accent color (turn off Material You to use)</string>
+    <string name="custom_color">Custom color…</string>
+    <string name="custom_accent">Custom accent</string>
+    <string name="use_color">Use color</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Brightness</string>
+    <string name="hex">Hex</string>
+    <string name="glass_style">Glass style</string>
+    <string name="glass_clear">Clear</string>
+    <string name="glass_light">Light frost</string>
+    <string name="glass_frosted">Frosted</string>
+    <string name="glass_clear_hint">Like clear glass: the chat shows through the bars, with just a thin highlight edge.</string>
+    <string name="glass_light_hint">A light frost: the chat stays visible behind a gentle blur.</string>
+    <string name="glass_frosted_hint">Heavy frosted glass with strong blur and tint.</string>
+    <string name="glass_intensity">Glass intensity · %1$d%%</string>
+    <string name="blur_live">Real-time blur is active (Android 12+).</string>
+    <string name="blur_fallback">Your Android version doesn\'t support live blur; a frosted tint is used instead.</string>
+    <string name="corner_radius">Corner radius · %1$d dp</string>
 </resources>

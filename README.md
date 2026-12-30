@@ -51,7 +51,8 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 - Answers in the language you write in; app interface available in several languages
 - Copy and Share, Markdown with tables
 - Chat history on the phone only, with rename, delete and Delete all chats
-- Light, dark or system theme and Material You colours (Android 12+)
+- Appearance: System, Light or Dark theme, accent colors, AMOLED black, glass style and corner radius; Material You colours (Android 12+)
+- Contact links in Settings (X, Instagram, email)
 - Built-in update checker with signature-verified installs
 
 ## Requirements and permissions
@@ -65,7 +66,7 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 
 1. Download [`eveAI-version-2.apk`](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk)
    (or open the [latest release](https://github.com/ThePrime30/eveAI/releases/latest) and pick it under **Assets**).
-   SHA-256: `a7673d1b20fe642c03356ca9c0420a1d705c521c148141b2532d6161619e1caf`
+   SHA-256: `eec50dc4268a78c1ef95f39ad953374890ec81b96cceaac3c0dd2ba9436694f6`
 2. It installs as an update over eveAI v1.1 (API): same package and signing key.
 3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.
 4. Open eveAI and read the privacy notice. Later versions arrive through the built-in update checker.

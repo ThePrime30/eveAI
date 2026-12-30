@@ -3,7 +3,9 @@ package com.eveai.app.ui
 import android.content.Intent
 import android.widget.TextView
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -19,6 +21,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -41,6 +47,8 @@ import io.noties.markwon.Markwon
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
 import io.noties.markwon.ext.tables.TablePlugin
 import io.noties.markwon.linkify.LinkifyPlugin
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.haze
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -64,7 +72,7 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
     val model = models.firstOrNull { it.id == settings.model } ?: EveModel(settings.model, settings.model)
 
     ModalNavigationDrawer(drawerState = drawer, drawerContent = {
-        ModalDrawerSheet {
+        ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
             Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(SparkIcon, null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
@@ -106,66 +114,26 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
                 label = { Text(stringResource(R.string.settings)) }, selected = false,
                 icon = { Icon(Icons.Default.Settings, null) },
                 onClick = { scope.launch { drawer.close() }; openSettings() },
-                modifier = Modifier.padding(12.dp),
+                modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp),
             )
+            ContactButtons(Modifier.padding(start = 28.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
         }
     }) {
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    navigationIcon = {
-                        IconButton({ scope.launch { drawer.open() } }) { Icon(Icons.Default.Menu, stringResource(R.string.menu)) }
-                    },
-                    title = {
-                        Column(Modifier.clickable { showModel = true }) {
-                            Text(current?.title ?: stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(model.label, style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f, fill = false))
-                                Icon(Icons.Default.ArrowDropDown, stringResource(R.string.choose_model), tint = MaterialTheme.colorScheme.primary)
-                            }
-                        }
-                    },
-                    actions = { IconButton({ vm.select(null) }) { Icon(Icons.Default.Add, stringResource(R.string.new_chat)) } },
-                )
-            },
-            bottomBar = {
-                Surface(tonalElevation = 2.dp) {
-                    Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(8.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            val webLabel = stringResource(if (settings.web) R.string.web_on else R.string.web_off)
-                            FilterChip(
-                                selected = settings.web, onClick = { vm.setWeb(!settings.web) },
-                                label = { Text(stringResource(R.string.web_search)) },
-                                leadingIcon = { Icon(if (settings.web) Icons.Default.Check else Icons.Default.Search, webLabel, Modifier.size(18.dp)) },
-                            )
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            OutlinedTextField(
-                                input, { input = it }, Modifier.weight(1f),
-                                placeholder = { Text(stringResource(R.string.message_hint)) },
-                                maxLines = 6, shape = RoundedCornerShape(24.dp),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            if (streaming != null) {
-                                FilledTonalIconButton({ vm.stop() }) { Icon(StopIcon, stringResource(R.string.stop)) }
-                            } else {
-                                FilledIconButton({ vm.send(input); if (input.isNotBlank()) input = "" }, enabled = input.isNotBlank()) {
-                                    Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.send))
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-        ) { pad ->
+        val haze = remember { HazeState() }
+        val density = LocalDensity.current
+        // Heights of the floating bars. They change only when the bars themselves change (keyboard, a longer
+        // message), never while scrolling, so the chat never jumps or resizes as you scroll.
+        var topPx by remember { mutableIntStateOf(0) }
+        var bottomPx by remember { mutableIntStateOf(0) }
+        val topPad = with(density) { topPx.toDp() }
+        val bottomPad = with(density) { bottomPx.toDp() }
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).background(auroraBrush())) {
             val listState = rememberLazyListState()
             val count = messages.size + (if (streaming != null) 1 else 0) + (if (error != null) 1 else 0) + (if (notice != null) 1 else 0)
             LaunchedEffect(count, streaming?.text?.length) { if (count > 0) listState.scrollToItem(count - 1, Int.MAX_VALUE / 2) }
             if (count == 0) {
                 Column(
-                    Modifier.padding(pad).fillMaxSize().padding(32.dp),
+                    Modifier.fillMaxSize().padding(top = topPad, bottom = bottomPad).padding(32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {
                     Icon(SparkIcon, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
@@ -177,8 +145,9 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
                     AssistChip({ showModel = true }, { Text(model.label) })
                 }
             } else LazyColumn(
-                Modifier.padding(pad).fillMaxSize(), state = listState,
-                contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.fillMaxSize().haze(haze), state = listState,
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = topPad + 12.dp, bottom = bottomPad + 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(messages, key = { it.id }) { m ->
                     if (m.role == "user") UserBubble(m.content)
@@ -202,6 +171,69 @@ fun ChatScreen(vm: MainViewModel, openSettings: () -> Unit) {
                                 Text(errorText(e), Modifier.weight(1f))
                                 if (e != MainViewModel.NOT_CONFIGURED && messages.lastOrNull()?.role == "user")
                                     IconButton({ vm.retry() }) { Icon(Icons.Default.Refresh, stringResource(R.string.retry)) }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Floating glass top bar (NymBrows style).
+            Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().onSizeChanged { topPx = it.height }) {
+                Row(
+                    Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                        .padding(horizontal = 10.dp, vertical = 8.dp).fillMaxWidth().height(56.dp)
+                        .glassPiece(haze, glassShape(1.3f)).padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    IconButton({ scope.launch { drawer.open() } }) { Icon(Icons.Default.Menu, stringResource(R.string.menu)) }
+                    Column(Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable { showModel = true }.padding(horizontal = 4.dp, vertical = 2.dp)) {
+                        Text(current?.title ?: stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(model.label, style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false))
+                            Icon(Icons.Default.ArrowDropDown, stringResource(R.string.choose_model), tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    IconButton({ vm.select(null) }) { Icon(Icons.Default.Add, stringResource(R.string.new_chat)) }
+                }
+            }
+
+            // Floating glass input bar.
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { bottomPx = it.height }) {
+                Column(
+                    Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
+                        .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 10.dp).fillMaxWidth()
+                        .glassPiece(haze, glassShape(1.1f), GlassKind.PANEL).padding(horizontal = 8.dp, vertical = 6.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        val webLabel = stringResource(if (settings.web) R.string.web_on else R.string.web_off)
+                        FilterChip(
+                            selected = settings.web, onClick = { vm.setWeb(!settings.web) },
+                            label = { Text(stringResource(R.string.web_search)) },
+                            leadingIcon = { Icon(if (settings.web) Icons.Default.Check else Icons.Default.Search, webLabel, Modifier.size(18.dp)) },
+                            shape = CircleShape,
+                        )
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextField(
+                            input, { input = it }, Modifier.weight(1f),
+                            placeholder = { Text(stringResource(R.string.message_hint)) },
+                            maxLines = 6,
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+                                disabledIndicatorColor = Color.Transparent,
+                            ),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        if (streaming != null) {
+                            FilledTonalIconButton({ vm.stop() }, Modifier.size(48.dp)) { Icon(StopIcon, stringResource(R.string.stop)) }
+                        } else {
+                            FilledIconButton({ vm.send(input); if (input.isNotBlank()) input = "" }, Modifier.size(48.dp), enabled = input.isNotBlank()) {
+                                Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.send))
                             }
                         }
                     }

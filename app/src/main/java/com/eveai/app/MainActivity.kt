@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val s by vm.settings.collectAsStateWithLifecycle()
-            EveTheme(themeMode = s.theme, dynamic = s.dynamic) {
+            EveTheme(s) {
                 var showSettings by rememberSaveable { mutableStateOf(false) }
                 if (showSettings) {
                     BackHandler { showSettings = false }

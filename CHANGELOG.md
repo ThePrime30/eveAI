@@ -2,8 +2,11 @@
 
 All notable changes to eveAI. From version 2, releases are named "eveAI version N" (tag `vN`).
 
-## eveAI version 2 (Free AI, No API key needed) - 2026-12-30 (versionName 2, versionCode 3, tag v2)
+## eveAI version 2 (Free AI, No API key needed) - 2026-12-30 (versionName 2, versionCode 4, tag v2)
 ### Added
+- Contact links in Settings (X, Instagram, email).
+- New Appearance options and theme: accent colors, AMOLED black, glass style, glass intensity and corner radius,
+  with floating glass bars.
 - Free answers with live web search, no API key and nothing to set up: the app talks to the eveAI server
   (Cloudflare Worker), which searches the web (Tavily) and streams an answer from a free open-weight model on
   Cloudflare Workers AI (Gemma-SEA-LION v4 27B, Gemma 4 26B, Llama 4 Scout).
