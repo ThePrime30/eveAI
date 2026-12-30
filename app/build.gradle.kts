@@ -34,7 +34,7 @@ android {
         // The eveAI server (Cloudflare Worker, see worker/README.md). The app holds no API keys; it only knows this URL.
         // Build with -PeveEndpoint=https://eveai.<subdomain>.workers.dev
         val endpoint = (project.findProperty("eveEndpoint") as String?)?.trim()?.ifBlank { null }
-            ?: "https://eveai.YOUR-SUBDOMAIN.workers.dev"
+            ?: "https://eveai.eveai-app.workers.dev"
         require(endpoint.startsWith("https://") && !endpoint.contains('"')) { "eveEndpoint must be an https:// URL" }
         buildConfigField("String", "EVE_ENDPOINT", "\"$endpoint\"")
         resourceConfigurations += listOf("en", "bn", "hi", "ar", "es", "fr", "in", "zh")
