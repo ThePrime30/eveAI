@@ -2,7 +2,7 @@
 
 All notable changes to eveAI. From version 2, releases are named "eveAI version N" (tag `vN`).
 
-## eveAI version 2 - photo update (versionName 2, versionCode 5) - unreleased
+## eveAI version 2 - photo update - 2026-12-30 (versionName 2, versionCode 5, tag v2)
 ### Added
 - Ask about a photo: a photo button in the message box opens the Android Photo Picker (no storage permission) or
   the camera app (no camera permission). The photo is shrunk to at most 1280 px and JPEG-compressed before it is

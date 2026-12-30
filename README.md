@@ -13,7 +13,7 @@
 eveAI version 2 is a free AI assistant for Android 8.0 and newer. Ask anything: eveAI searches
 the web, answers with a free open-weight model on Cloudflare Workers AI (Gemma-SEA-LION 27B, Gemma 4 26B, Llama 4 Scout) and
 shows numbered sources you can tap. There is no account, nothing to pay and **no API key to enter**: the keys live
-only on the eveAI server.
+only on the eveAI server. You can also send a photo and ask about it, like a math problem to solve.
 
 eveAI is a free service with fair-use limits: up to 8 messages a minute per phone, and web search is limited
 (free search quota). When the search quota is used up, eveAI says so and answers without search.
@@ -42,11 +42,14 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 - **Model picker** (tap the model name at the top): Auto picks the best free model available; you can also choose one.
 - Answers follow the language you write in, or a fixed answer language you pick (Settings › Answer language).
 - Copy or Share an answer together with its source list.
+- **Photo button** in the message box: send a photo from the gallery or camera and ask about it, e.g. solve the math
+  in a picture. A photo question skips web search and goes to a vision model.
 
 ## Features
 
 - Streaming answers with Stop and Try again
 - Live web search with source chips and tappable citations
+- Send a photo (gallery or camera) and ask about it, e.g. solve math from a picture
 - Free open-weight models, Auto or your choice
 - Answers in the language you write in; app interface available in several languages
 - Copy and Share, Markdown with tables
@@ -66,7 +69,7 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 
 1. Download [`eveAI-version-2.apk`](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk)
    (or open the [latest release](https://github.com/ThePrime30/eveAI/releases/latest) and pick it under **Assets**).
-   SHA-256: `eec50dc4268a78c1ef95f39ad953374890ec81b96cceaac3c0dd2ba9436694f6`
+   SHA-256: `7da5927041b1755c0a5d67b6a6f8ed1d65e883360eba8e6e50c9b4a1ed68e82e`
 2. It installs as an update over eveAI v1.1 (API): same package and signing key.
 3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.
 4. Open eveAI and read the privacy notice. Later versions arrive through the built-in update checker.
@@ -85,6 +88,8 @@ eveAI has **no analytics, no advertising SDK and no account**.
   are configured; **on its free tier, Google (Gemini API) may use questions and answers to improve its products, and
   people may review them.** Users in the EEA, Switzerland and the UK are never sent to Google's free tier.
   Don't share passwords, health or money details, or anything private.
+- A photo you send goes to the eveAI server and the model provider with your question; it is never stored or logged
+  on the server. Only a small thumbnail is kept in the chat history on your phone.
 - eveAI is for people aged 18 and over. Answers can be wrong; check the sources.
 - `api.github.com` once a day for the update check (can be turned off), and GitHub for the APK when you tap Update now.
 
