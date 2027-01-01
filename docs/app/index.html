@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>eveAI — Free AI chat on iPhone and the web</title>
+<meta name="description" content="eveAI on iPhone and the web: free AI answers with live web sources. No account, no API key, no ads. Add it to your Home Screen from Safari.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://eveai.eveai-app.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1020">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="eveAI">
+<meta name="application-name" content="eveAI">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://llc71.github.io/eveAI/app/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="top">
+    <button class="ib" id="menuBtn" type="button" aria-label="Menu" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="ttl">
+      <span class="name">eveAI</span>
+      <button class="model" id="modelBtn" type="button" aria-haspopup="listbox" aria-label="Choose model"><span id="modelLabel">Auto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+    </div>
+    <button class="ib" id="newBtn" type="button" aria-label="New chat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </header>
+
+  <main class="scroll" id="scroll" aria-live="polite">
+    <div class="msgs" id="msgs"></div>
+    <section class="empty" id="empty">
+      <img src="icons/icon-192.png" width="72" height="72" alt="">
+      <h1>How can I help you today?</h1>
+      <p>Ask anything. eveAI searches the web and shows where each answer comes from.</p>
+    </section>
+  </main>
+
+  <footer class="composer" id="composer">
+    <div class="attach-preview" id="preview" hidden>
+      <img id="previewImg" alt="Photo to send">
+      <button type="button" class="x" id="removePhoto" aria-label="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="box">
+      <textarea id="input" rows="1" placeholder="Message" enterkeyhint="send" autocomplete="off" aria-label="Message"></textarea>
+      <div class="row">
+        <button type="button" class="chip" id="webBtn" aria-pressed="true" title="Web search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Web</span>
+        </button>
+        <label class="ib sm" id="photoBtn" aria-label="Add a photo" title="Add a photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>
+          <input type="file" id="fileIn" accept="image/*" hidden>
+        </label>
+        <span class="grow"></span>
+        <button type="button" class="send" id="sendBtn" aria-label="Send" disabled>
+          <svg class="i-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Chats" aria-hidden="true">
+  <div class="dhead">
+    <img src="icons/icon-192.png" width="32" height="32" alt="">
+    <div><strong>eveAI</strong><small>Light, fast and smooth.</small></div>
+  </div>
+  <button type="button" class="dnew" id="drawerNew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
+  <div class="dlabel">Chats</div>
+  <ul class="chats" id="chatList"></ul>
+  <div class="dfoot">
+    <label class="set">Answer language
+      <select id="langSel">
+        <option value="en">Same as my question</option>
+        <option value="bn">Bangla</option>
+      </select>
+    </label>
+    <button type="button" class="link" id="privacyBtn">Privacy</button>
+    <button type="button" class="link danger" id="deleteAllBtn">Delete all chats</button>
+    <p class="brand">Made by <a href="https://llc71.github.io/" target="_blank" rel="noopener">VEXO</a> · <a href="https://llc71.github.io/eveAI/" target="_blank" rel="noopener">About eveAI</a> · <a href="https://github.com/llc71/eveAI" target="_blank" rel="noopener">Source</a></p>
+  </div>
+</aside>
+
+<div class="sheet-wrap" id="modelSheet" hidden>
+  <div class="sheet" role="listbox" aria-label="Choose model">
+    <h2>Choose model</h2>
+    <ul id="modelList"></ul>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="privacySheet" hidden>
+  <div class="sheet prose">
+    <h2>Before you start</h2>
+    <p>eveAI is free and needs no account or API key. To answer, your question and the last messages of the chat go to the eveAI server (Cloudflare), which sends them to a web search service (Tavily or Brave) and to an AI model provider (Cloudflare Workers AI, Google Gemini API, OpenRouter or Groq). The eveAI server keeps no logs and stores nothing.</p>
+    <p>On its free tier Google may use questions and answers to improve its products, and people may review them. Don’t share passwords, health or money details, or anything private.</p>
+    <p>Your chats are saved only in this browser. This web app has no ads, no analytics and no trackers. eveAI is for people aged 18 and over. Answers can be wrong, so check the sources.</p>
+    <button type="button" class="btn" id="privacyOk">I understand</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="confirmSheet" hidden>
+  <div class="sheet">
+    <h2 id="confirmText">Delete this chat?</h2>
+    <div class="btns"><button type="button" class="btn ghost" id="confirmNo">Cancel</button><button type="button" class="btn danger" id="confirmYes">Delete</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="md.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

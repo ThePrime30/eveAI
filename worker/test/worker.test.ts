@@ -253,3 +253,51 @@ describe("photos", () => {
     expect((await handleChat(chatReq({ messages: [{ role: "user", content: "q" }], web: false }), env)).status).toBe(200);
   });
 });
+
+describe("CORS for the web app", () => {
+  const WEB = "https://llc71.github.io";
+  const okAi = { run: async () => streamOf('data: {"response":"hi"}\n\n') } as unknown as Ai;
+
+  it("answers preflights for the allowed origin only", async () => {
+    const pre = (origin?: string, path = "/v1/chat") =>
+      worker.fetch(new Request(`https://e.example${path}`, {
+        method: "OPTIONS",
+        headers: { ...(origin ? { Origin: origin } : {}), "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type,x-device-id" },
+      }), {});
+    const ok = await pre(WEB);
+    expect(ok.status).toBe(204);
+    expect(ok.headers.get("Access-Control-Allow-Origin")).toBe(WEB);
+    expect(ok.headers.get("Access-Control-Allow-Headers")).toContain("X-Device-Id");
+    expect(ok.headers.get("Access-Control-Allow-Methods")).toContain("POST");
+    expect((await pre(WEB, "/v1/models")).status).toBe(204);
+    const bad = await pre("https://evil.example");
+    expect(bad.status).toBe(403);
+    expect(bad.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    expect((await pre()).status).toBe(403);
+  });
+
+  it("adds CORS headers to streams, errors and models for the web origin, not for others", async () => {
+    const r = await worker.fetch(chatReq({ messages: [{ role: "user", content: "hello" }], web: false }, { Origin: WEB }), { AI: okAi });
+    expect(r.status).toBe(200);
+    expect(r.headers.get("Access-Control-Allow-Origin")).toBe(WEB);
+    expect(r.headers.get("Content-Type")).toContain("text/event-stream");
+    expect(await r.text()).toContain("event: done");
+    const e = await worker.fetch(chatReq({ messages: [] }, { Origin: WEB, "X-Device-Id": "bad" }), { AI: okAi });
+    expect(e.status).toBe(400);
+    expect(e.headers.get("Access-Control-Allow-Origin")).toBe(WEB);
+    const m = await worker.fetch(new Request("https://e.example/v1/models", { headers: { Origin: WEB } }), {});
+    expect(m.headers.get("Access-Control-Allow-Origin")).toBe(WEB);
+    const other = await worker.fetch(chatReq({ messages: [{ role: "user", content: "hello" }], web: false }, { Origin: "https://evil.example" }), { AI: okAi });
+    expect(other.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    const app = await worker.fetch(chatReq({ messages: [{ role: "user", content: "hello" }], web: false }), { AI: okAi });
+    expect(app.headers.get("Access-Control-Allow-Origin")).toBeNull();
+  });
+
+  it("keeps the per-device and per-IP limits for web requests", async () => {
+    const env: Env = { AI: okAi, RL_DEVICE: { limit: async () => ({ success: false }) } as unknown as RateLimit };
+    const r = await worker.fetch(chatReq({ messages: [{ role: "user", content: "hello" }] }, { Origin: WEB }), env);
+    expect(r.status).toBe(429);
+    expect(r.headers.get("Access-Control-Allow-Origin")).toBe(WEB);
+    expect(r.headers.get("Retry-After")).toBe("60");
+  });
+});

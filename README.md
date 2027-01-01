@@ -76,6 +76,21 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 
 Updating from eveAI v1.1 (API) keeps your chats. The API keys and provider settings that 1.x stored are deleted on first start, because version 2 no longer uses them.
 
+## Use eveAI on iPhone or the web
+
+No Android phone? eveAI also runs as a free web app in any modern browser:
+**[llc71.github.io/eveAI/app](https://llc71.github.io/eveAI/app/)**. Same server, answers, web sources and
+photo questions. No account, no API key, no ads, no analytics. Chats are saved only in your browser.
+
+On iPhone or iPad:
+
+1. Open [llc71.github.io/eveAI/app](https://llc71.github.io/eveAI/app/) in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**, then **Add**.
+3. Open eveAI from your Home Screen. It runs full screen like an app.
+
+On Android or desktop Chrome/Edge you can also use **Install app** / **Add to Home screen** from the browser menu.
+The web app's source is in [`docs/app/`](docs/app/).
+
 ## Privacy
 
 eveAI has **no analytics, no advertising SDK and no account**.
