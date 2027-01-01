@@ -248,6 +248,9 @@
       pending = p; el.previewImg.src = p.thumb; el.preview.hidden = false; updateSend();
     }, function () { toast(ERRORS.photo_unreadable); });
   });
+  document.getElementById("photoBtn").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.file.click(); }
+  });
   el.removePhoto.addEventListener("click", function () { pending = null; el.preview.hidden = true; updateSend(); });
   function loadImage(file) {
     return new Promise(function (res, rej) {

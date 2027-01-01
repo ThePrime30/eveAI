@@ -1,6 +1,6 @@
 /* eveAI web: caches the app shell only so it opens fast and offline. API calls (another origin) are never
    intercepted or cached. Bump VERSION when the shell changes. */
-const VERSION = "eveai-shell-v1";
+const VERSION = "eveai-shell-v2";
 const SHELL = [
   "./",
   "index.html",
