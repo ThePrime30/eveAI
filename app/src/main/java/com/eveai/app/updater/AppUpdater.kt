@@ -43,7 +43,7 @@ import java.security.MessageDigest
  * - No authentication and no third-party services: one unauthenticated GET to api.github.com.
  */
 object AppUpdater {
-    const val REPO = "ThePrime30/eveAI"
+    const val REPO = "llc71/eveAI"
     const val APP_NAME = "eveAI"
     private const val LATEST_URL = "https://api.github.com/repos/$REPO/releases/latest"
     private const val FILE_PROVIDER_SUFFIX = ".updates"

@@ -16,7 +16,7 @@ binding = "AI"
 
 [vars]
 # Shown to OpenRouter as the app's referer.
-APP_REFERER = "https://github.com/ThePrime30/eveAI"
+APP_REFERER = "https://github.com/llc71/eveAI"
 
 # Per-device and per-IP limits (approximate, per Cloudflare location). namespace_id: any integer unique in your account.
 [[ratelimits]]

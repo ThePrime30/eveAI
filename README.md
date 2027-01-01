@@ -4,7 +4,7 @@
 
 **eveAI version 2** (Free AI, No API key needed). Nothing to set up.
 
-**Website:** https://theprime30.github.io/eveAI/ · [Download eveAI version 2](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk) · Instagram [@_vexo69](https://www.instagram.com/_vexo69/) · X [@xos71](https://x.com/xos71) · Email xos71@hotmail.com
+**Website:** https://llc71.github.io/eveAI/ · [Download eveAI version 2](https://github.com/llc71/eveAI/releases/download/v2/eveAI-version-2.apk) · Instagram [@_vexo69](https://www.instagram.com/_vexo69/) · X [@xos71](https://x.com/xos71) · Email xos71@hotmail.com
 
 **Topics:** `android` `ai` `llm` `open-weight` `gemma` `web-search` `open-source` `kotlin` `jetpack-compose`
 
@@ -67,8 +67,8 @@ phone ──question──▶ eveAI server (Cloudflare Worker) ──▶ web sea
 
 ## Install
 
-1. Download [`eveAI-version-2.apk`](https://github.com/ThePrime30/eveAI/releases/download/v2/eveAI-version-2.apk)
-   (or open the [latest release](https://github.com/ThePrime30/eveAI/releases/latest) and pick it under **Assets**).
+1. Download [`eveAI-version-2.apk`](https://github.com/llc71/eveAI/releases/download/v2/eveAI-version-2.apk)
+   (or open the [latest release](https://github.com/llc71/eveAI/releases/latest) and pick it under **Assets**).
    SHA-256: `e28c6a7cac05f46de5adabfb19249762013b50e4f5954b7e3b76671e777e1dd0`
 2. It installs as an update over eveAI v1.1 (API): same package and signing key.
 3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.
@@ -117,7 +117,7 @@ No. Official builds are on GitHub Releases.
 Requirements: JDK 17 and the Android SDK (platform 35). The Gradle wrapper downloads Gradle 8.11.1.
 
 ```sh
-git clone https://github.com/ThePrime30/eveAI.git
+git clone https://github.com/llc71/eveAI.git
 cd eveAI
 ./gradlew assembleDebug            # debug APK in app/build/outputs/apk/debug/
 ./gradlew testDebugUnitTest        # JVM unit tests
@@ -149,9 +149,9 @@ Deploy the server first: see `worker/README.md`.
 - Instagram: [@_vexo69](https://www.instagram.com/_vexo69/) for questions, feedback and bug reports
 - X: [@xos71](https://x.com/xos71)
 - Email: [xos71@hotmail.com](mailto:xos71@hotmail.com)
-- Bug reports and feature requests: [GitHub Issues](https://github.com/ThePrime30/eveAI/issues)
-- Website (source in `docs/`): https://theprime30.github.io/eveAI/
+- Bug reports and feature requests: [GitHub Issues](https://github.com/llc71/eveAI/issues)
+- Website (source in `docs/`): https://llc71.github.io/eveAI/
 
 ## License
 
-eveAI is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License v3.0 as published by the Free Software Foundation. See [LICENSE](LICENSE). Copyright © 2026 ThePrime30.
+eveAI is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License v3.0 as published by the Free Software Foundation. See [LICENSE](LICENSE). Copyright © 2026 llc71.
