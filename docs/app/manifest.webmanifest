@@ -1,8 +1,8 @@
 {
-  "name": "eveAI",
-  "short_name": "eveAI",
+  "name": "NymAsk",
+  "short_name": "NymAsk",
   "description": "Free AI answers with live web sources. No account, no API key, no ads.",
-  "id": "/eveAI/app/",
+  "id": "/NymAsk/app/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,6 +1,6 @@
-/* eveAI web: caches the app shell only so it opens fast and offline. API calls (another origin) are never
+/* NymAsk web: caches the app shell only so it opens fast and offline. API calls (another origin) are never
    intercepted or cached. Bump VERSION when the shell changes. */
-const VERSION = "eveai-shell-v2";
+const VERSION = "eveai-shell-v3";
 const SHELL = [
   "./",
   "index.html",
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Only same-origin shell files; everything else (the eveAI API, links) goes straight to the network.
+  // Only same-origin shell files; everything else (the NymAsk API, links) goes straight to the network.
   if (url.origin !== self.location.origin) return;
   const shellPath = SHELL.some((p) => new URL(p, self.registration.scope).pathname === url.pathname);
   if (!shellPath) return;

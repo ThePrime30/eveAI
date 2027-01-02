@@ -1,4 +1,4 @@
-/* eveAI web: a small, safe Markdown renderer (no dependencies). Escapes all HTML first; links are http(s) only. */
+/* NymAsk web: a small, safe Markdown renderer (no dependencies). Escapes all HTML first; links are http(s) only. */
 (function (g) {
   "use strict";
   function esc(s) {

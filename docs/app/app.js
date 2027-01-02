@@ -1,4 +1,4 @@
-/* eveAI web app. Same protocol as the Android app: POST /v1/chat with X-Device-Id, streamed SSE back.
+/* NymAsk web app. Same protocol as the Android app: POST /v1/chat with X-Device-Id, streamed SSE back.
    Chats live only in this browser (IndexedDB). No analytics, no trackers, no accounts. */
 (function () {
   "use strict";
@@ -21,7 +21,7 @@
     image_too_large: "This photo is too large. Choose a smaller photo.",
     image_rate_limited: "Too many photos at once. Wait a minute and try again.",
     bad_image: "This photo could not be read. Try another photo.",
-    network: "Can’t reach eveAI. Check your connection and try again.",
+    network: "Can’t reach NymAsk. Check your connection and try again.",
     photo_unreadable: "This photo could not be read. Try another photo."
   };
   var NOTICES = {

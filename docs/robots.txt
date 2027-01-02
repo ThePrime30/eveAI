@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://llc71.github.io/eveAI/sitemap.xml
+Sitemap: https://llc71.github.io/NymAsk/sitemap.xml

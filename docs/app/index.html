@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>eveAI — Free AI chat on the web</title>
-<meta name="description" content="eveAI on the web: free AI answers with live web sources. No account, no API key, no ads. Add it to your Home Screen.">
+<title>NymAsk — Free AI chat on the web</title>
+<meta name="description" content="NymAsk on the web: free AI answers with live web sources. No account, no API key, no ads. Add it to your Home Screen.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://eveai.eveai-app.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e1020">
@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="eveAI">
-<meta name="application-name" content="eveAI">
+<meta name="apple-mobile-web-app-title" content="NymAsk">
+<meta name="application-name" content="NymAsk">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://llc71.github.io/eveAI/app/">
+<link rel="canonical" href="https://llc71.github.io/NymAsk/app/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -29,7 +29,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="ttl">
-      <span class="name">eveAI</span>
+      <span class="name">NymAsk</span>
       <button class="model" id="modelBtn" type="button" aria-haspopup="listbox" aria-label="Choose model"><span id="modelLabel">Auto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
     </div>
     <button class="ib" id="newBtn" type="button" aria-label="New chat">
@@ -42,7 +42,7 @@
     <section class="empty" id="empty">
       <img src="icons/icon-192.png" width="72" height="72" alt="">
       <h1>How can I help you today?</h1>
-      <p>Ask anything. eveAI searches the web and shows where each answer comes from.</p>
+      <p>Ask anything. NymAsk searches the web and shows where each answer comes from.</p>
     </section>
   </main>
 
@@ -75,7 +75,7 @@
 <aside class="drawer" id="drawer" aria-label="Chats" aria-hidden="true">
   <div class="dhead">
     <img src="icons/icon-192.png" width="32" height="32" alt="">
-    <div><strong>eveAI</strong><small>Light, fast and smooth.</small></div>
+    <div><strong>NymAsk</strong><small>Light, fast and smooth.</small></div>
   </div>
   <button type="button" class="dnew" id="drawerNew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
   <div class="dlabel">Chats</div>
@@ -89,7 +89,7 @@
     </label>
     <button type="button" class="link" id="privacyBtn">Privacy</button>
     <button type="button" class="link danger" id="deleteAllBtn">Delete all chats</button>
-    <p class="brand">Made by <a href="https://llc71.github.io/" target="_blank" rel="noopener">VEXO</a> · <a href="https://llc71.github.io/eveAI/" target="_blank" rel="noopener">About eveAI</a> · <a href="https://github.com/llc71/eveAI" target="_blank" rel="noopener">Source</a></p>
+    <p class="brand">Made by <a href="https://llc71.github.io/" target="_blank" rel="noopener">VEXO</a> · <a href="https://llc71.github.io/NymAsk/" target="_blank" rel="noopener">About NymAsk</a> · <a href="https://github.com/llc71/NymAsk" target="_blank" rel="noopener">Source</a></p>
   </div>
 </aside>
 
@@ -103,9 +103,9 @@
 <div class="sheet-wrap" id="privacySheet" hidden>
   <div class="sheet prose">
     <h2>Before you start</h2>
-    <p>eveAI is free and needs no account or API key. To answer, your question and the last messages of the chat go to the eveAI server (Cloudflare), which sends them to a web search service (Tavily or Brave) and to an AI model provider (Cloudflare Workers AI, Google Gemini API, OpenRouter or Groq). The eveAI server keeps no logs and stores nothing.</p>
+    <p>NymAsk is free and needs no account or API key. To answer, your question and the last messages of the chat go to the NymAsk server (Cloudflare), which sends them to a web search service (Tavily or Brave) and to an AI model provider (Cloudflare Workers AI, Google Gemini API, OpenRouter or Groq). The NymAsk server keeps no logs and stores nothing.</p>
     <p>On its free tier Google may use questions and answers to improve its products, and people may review them. Don’t share passwords, health or money details, or anything private.</p>
-    <p>Your chats are saved only in this browser. This web app has no ads, no analytics and no trackers. eveAI is for people aged 18 and over. Answers can be wrong, so check the sources.</p>
+    <p>Your chats are saved only in this browser. This web app has no ads, no analytics and no trackers. NymAsk is for people aged 18 and over. Answers can be wrong, so check the sources.</p>
     <button type="button" class="btn" id="privacyOk">I understand</button>
   </div>
 </div>
