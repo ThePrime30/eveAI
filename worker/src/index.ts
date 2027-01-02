@@ -1,4 +1,4 @@
-// eveAI version 2 proxy (Cloudflare Worker).
+// NymAsk (formerly eveAI) proxy (Cloudflare Worker).
 //
 //   POST /v1/chat    {messages, model, web, lang}  ->  text/event-stream
 //                    The latest user message may carry one photo: {"role":"user","content":"...","image":"data:image/jpeg;base64,..."}
@@ -6,7 +6,7 @@
 //   GET  /v1/models  ->  {models:[{id,label,note}]}
 //   GET  /health     ->  ok
 //
-// CORS: the eveAI web app (https://llc71.github.io/eveAI/app/) calls /v1/chat and /v1/models from the browser, so
+// CORS: the NymAsk web app (https://llc71.github.io/NymAsk/app/) calls /v1/chat and /v1/models from the browser, so
 // those answer CORS preflights and carry Access-Control-Allow-Origin for allowed origins only. The web app sends
 // the same X-Device-Id (a random ID kept in the browser) and gets exactly the same per-device and per-IP limits.
 //
@@ -33,7 +33,7 @@ const PHOTO_TOO_LARGE = "Photo too large. Choose a smaller photo.";
 const DEVICE_ID = /^[A-Za-z0-9-]{16,64}$/;
 const enc = new TextEncoder();
 
-/** Browser origins allowed to call the API (the eveAI web app). The Android app sends no Origin and needs no CORS. */
+/** Browser origins allowed to call the API (the NymAsk web app). The Android app sends no Origin and needs no CORS. */
 export const ALLOWED_ORIGINS = new Set(["https://llc71.github.io"]);
 const CORS_PATHS = new Set(["/v1/chat", "/v1/models"]);
 

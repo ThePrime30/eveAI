@@ -51,8 +51,8 @@ export async function callRoute(route: Route, messages: UpstreamMessage[], env: 
     Authorization: `Bearer ${env[p.key] as string}`,
   };
   if (route.provider === "openrouter") {
-    headers["HTTP-Referer"] = env.APP_REFERER || "https://github.com/llc71/eveAI";
-    headers["X-Title"] = "eveAI";
+    headers["HTTP-Referer"] = env.APP_REFERER || "https://github.com/llc71/NymAsk";
+    headers["X-Title"] = "NymAsk";
   }
   const r = await f(p.url, {
     method: "POST",

@@ -1,6 +1,6 @@
-# eveAI version 2 — Cloudflare Worker (the eveAI server)
+# NymAsk — Cloudflare Worker (the NymAsk server, formerly NymAsk)
 
-The eveAI app sends a question here. The Worker searches the web, puts the best snippets in front of a free
+The NymAsk app sends a question here. The Worker searches the web, puts the best snippets in front of a free
 open-weight model on **Cloudflare Workers AI**, and streams the answer back with numbered sources.
 **Every API key lives only in Worker secrets.** The app contains no key and never asks its users for one; it only
 knows this Worker's URL.
@@ -76,7 +76,7 @@ npx wrangler deploy
 ./gradlew assembleRelease -PeveEndpoint=https://eveai.<your-subdomain>.workers.dev
 ```
 
-The official eveAI build uses `https://eveai.eveai-app.workers.dev`.
+The official NymAsk build uses `https://eveai.eveai-app.workers.dev`.
 
 Local run: copy `.dev.vars.example` to `.dev.vars`, fill it, `npx wrangler dev`.
 Checks: `npm run typecheck` and `npm test`.

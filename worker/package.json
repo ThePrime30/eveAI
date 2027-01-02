@@ -1,7 +1,7 @@
 {
   "name": "eveai-worker",
   "private": true,
-  "description": "eveAI version 2 proxy: web search + open-weight LLM answers with citations (Cloudflare Worker)",
+  "description": "NymAsk (formerly eveAI) proxy: web search + open-weight LLM answers with citations (Cloudflare Worker)",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",

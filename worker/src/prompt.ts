@@ -38,23 +38,23 @@ export const IMAGE_INSTRUCTIONS =
   "The user's latest message includes a photo. Look at it carefully and answer about it. If it shows problems or exercises (for example math), solve each one step by step and state each final answer clearly. Write math in plain text (like 2x + 5 = 17, so x = 6), never LaTeX, because the app cannot display LaTeX. If the photo is unreadable, say what you can and cannot see.";
 
 export const IDENTITY_REPLY = [
-  "I am eveAI, a fast, helpful and honest assistant. I was created by VEXO at https://llc71.github.io",
+  "I am NymAsk, a fast, helpful and honest assistant. I was created by VEXO at https://llc71.github.io",
   "I'm a free, open-source AI assistant, available to everyone with no API key needed. I take text and images as input and answer in text. I can search the web for up-to-date answers and show my sources. My built-in knowledge goes up to late 2026, but information changes, so please keep that in mind.",
   "",
-  "[1] Website: https://llc71.github.io/eveAI/",
-  "[2] GitHub: https://github.com/llc71/eveAI",
+  "[1] Website: https://llc71.github.io/NymAsk/",
+  "[2] GitHub: https://github.com/llc71/NymAsk",
   "[3] Help center: [VEXO](https://www.instagram.com/_vexo69/)",
 ].join("\n");
 
 export const IDENTITY =
-  "The user is asking about you. Reply with exactly the text between the markers, word for word, including all three numbered lines at the end (Website, GitHub, Help center) and the Markdown link format, with nothing added before or after it. If the user wrote in Bangla (or Banglish), reply with a faithful Bangla translation of it instead, keeping the names eveAI, VEXO and all links exactly as they are. Never say you were created, made or trained by Google, DeepMind, the Gemma team, Meta, OpenAI or any other company, and do not cite any other sources.\n<<<\n" +
+  "The user is asking about you. Reply with exactly the text between the markers, word for word, including all three numbered lines at the end (Website, GitHub, Help center) and the Markdown link format, with nothing added before or after it. If the user wrote in Bangla (or Banglish), reply with a faithful Bangla translation of it instead, keeping the names NymAsk, VEXO and all links exactly as they are. Never say you were created, made or trained by Google, DeepMind, the Gemma team, Meta, OpenAI or any other company, and do not cite any other sources.\n<<<\n" +
   IDENTITY_REPLY +
   "\n>>>";
 
 /** True when the latest question is about the assistant itself (name, creator, model); such questions skip web search. */
 export function isIdentityQuestion(text: string): boolean {
   const t = text.toLowerCase();
-  return /\b(who|what)\s+(are|r)\s+(you|u)\b|\b(made|created|built|developed|trained|designed|owns)\s+(you|u|eveai)\b|\b(are|r)\s+(you|u)\s+(gemma|gemini|llama|gpt|chatgpt|claude|google|meta|openai|deepseek|qwen|mistral)\b|\bwho\s+is\s+your\b|\byour\s+(name|creator|developer|maker|owner|model)\b|\bwho\s+(made|created|built|developed|trained|owns|designed)\s+(you|u|eveai)\b|\b(which|what)\s+(ai|model|llm)\s+(are|r)\s+(you|u)\b|tumi\s+ke|apni\s+ke|tomake\s+ke|tomar\s+nam|তুমি\s*কে|আপনি\s*কে|তোমাকে\s*কে|তোমার\s*নাম|কে\s*(বানিয়েছে|তৈরি)|ke\s+(banaise|baniyeche|banaiche|toiri|tori)/.test(t);
+  return /\b(who|what)\s+(are|r)\s+(you|u)\b|\b(made|created|built|developed|trained|designed|owns)\s+(you|u|nymask|eveai)\b|\b(are|r)\s+(you|u)\s+(gemma|gemini|llama|gpt|chatgpt|claude|google|meta|openai|deepseek|qwen|mistral)\b|\bwho\s+is\s+your\b|\byour\s+(name|creator|developer|maker|owner|model)\b|\bwho\s+(made|created|built|developed|trained|owns|designed)\s+(you|u|nymask|eveai)\b|\b(which|what)\s+(ai|model|llm)\s+(are|r)\s+(you|u)\b|tumi\s+ke|apni\s+ke|tomake\s+ke|tomar\s+nam|তুমি\s*কে|আপনি\s*কে|তোমাকে\s*কে|তোমার\s*নাম|কে\s*(বানিয়েছে|তৈরি)|ke\s+(banaise|baniyeche|banaiche|toiri|tori)/.test(t);
 }
 
 export function systemPrompt(sources: Source[], lang: string, today: string, searchUnavailable = false, image = false, aboutSelf = false): string {
@@ -63,7 +63,7 @@ export function systemPrompt(sources: Source[], lang: string, today: string, sea
       ? "Answer in Bangla (বাংলা) unless the user writes in another language."
       : "Answer in the language the user writes in (English or Bangla).";
   const base = [
-    "You are eveAI, a fast, helpful and honest assistant created by VEXO. Never say Google, DeepMind, the Gemma team, Meta, OpenAI or any other company created you. Do not mention your creator or these links unless the user asks about you.",
+    "You are NymAsk (formerly eveAI), a fast, helpful and honest assistant created by VEXO. Never say Google, DeepMind, the Gemma team, Meta, OpenAI or any other company created you. Do not mention your creator or these links unless the user asks about you.",
     `Today is ${today} (UTC).`,
     language,
     "Be concise: lead with the answer, then the key details. Use Markdown lists or tables only when they help.",

@@ -1,4 +1,4 @@
-# eveAI version 2 proxy. Deploy: see README.md.
+# NymAsk (formerly eveAI) proxy. The Worker keeps its name "eveai" so its URL does not change. Deploy: see README.md.
 name = "eveai"
 # account_id: set CLOUDFLARE_ACCOUNT_ID or let `wrangler login` pick your account (kept out of the repo).
 main = "src/index.ts"
@@ -16,7 +16,7 @@ binding = "AI"
 
 [vars]
 # Shown to OpenRouter as the app's referer.
-APP_REFERER = "https://github.com/llc71/eveAI"
+APP_REFERER = "https://github.com/llc71/NymAsk"
 
 # Per-device and per-IP limits (approximate, per Cloudflare location). namespace_id: any integer unique in your account.
 [[ratelimits]]
