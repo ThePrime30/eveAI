@@ -43,8 +43,8 @@ import java.security.MessageDigest
  * - No authentication and no third-party services: one unauthenticated GET to api.github.com.
  */
 object AppUpdater {
-    const val REPO = "llc71/eveAI"
-    const val APP_NAME = "eveAI"
+    const val REPO = "llc71/NymAsk"
+    const val APP_NAME = "NymAsk"
     private const val LATEST_URL = "https://api.github.com/repos/$REPO/releases/latest"
     private const val FILE_PROVIDER_SUFFIX = ".updates"
     private const val PREFS = "app_updater"
@@ -126,9 +126,9 @@ object AppUpdater {
                 when (val res = fetchLatest()) {
                     is Fetch.Ok -> {
                         prefs(ctx).edit().putLong(KEY_LAST, System.currentTimeMillis()).apply()
-                        if (!handle(ctx, res.release, manual = true)) toast(ctx, "You have the latest: eveAI version $versionName")
+                        if (!handle(ctx, res.release, manual = true)) toast(ctx, "You have the latest: NymAsk version $versionName")
                     }
-                    Fetch.NoReleases -> toast(ctx, "You have the latest: eveAI version $versionName")
+                    Fetch.NoReleases -> toast(ctx, "You have the latest: NymAsk version $versionName")
                     Fetch.RateLimited -> toast(ctx, "GitHub is busy right now. Try again later.")
                     is Fetch.Failed -> toast(ctx, "Couldn't check for updates")
                 }
@@ -147,7 +147,7 @@ object AppUpdater {
         if (forced) p.edit().putString(KEY_CACHED, r.toCacheJson()).apply() else p.edit().remove(KEY_CACHED).apply()
         if (!forced && !manual && p.getString(KEY_SKIPPED, null) == r.tag) return false
         if (r.apkUrl == null) {
-            if (manual) toast(ctx, "eveAI version ${r.tag.trim().removePrefix("v").removePrefix("V")} is out, but it has no APK yet")
+            if (manual) toast(ctx, "NymAsk version ${r.tag.trim().removePrefix("v").removePrefix("V")} is out, but it has no APK yet")
             if (!forced) return manual
         }
         show(r, forced)

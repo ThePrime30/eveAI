@@ -161,7 +161,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                     Text(if (checkingUpdates) "Checking for updates…" else "Check for updates", Modifier.weight(1f), fontSize = 15.sp)
                     if (checkingUpdates) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 }
-                SwitchRow("Auto-check for updates", "Once a day when eveAI starts, only when online", autoUpdates) {
+                SwitchRow("Auto-check for updates", "Once a day when NymAsk starts, only when online", autoUpdates) {
                     autoUpdates = it; com.eveai.app.updater.AppUpdater.setAutoCheckEnabled(updCtx, it)
                 }
             }

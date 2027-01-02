@@ -1,6 +1,15 @@
 # Changelog
 
-All notable changes to eveAI. From version 2, releases are named "eveAI version N" (tag `vN`).
+All notable changes to NymAsk (called eveAI until version 2.1). Releases are tagged `vX.Y`.
+
+## NymAsk 2.1 - eveAI is now NymAsk - 2027-01-02 (versionName 2.1, versionCode 6, tag v2.1)
+### Changed
+- eveAI is now NymAsk: new name on the launcher, in the app, in the About and privacy texts, in update dialogs
+  and in the AI's answer when you ask who it is (still created by VEXO).
+- Same package (`com.eveai.app`) and signing key, so it installs as an update over eveAI and keeps your chats
+  and settings.
+- The update checker and links now use the renamed project: https://github.com/llc71/NymAsk and
+  https://llc71.github.io/NymAsk/ (the old eveAI addresses redirect).
 
 ## eveAI version 2 - photo update - 2026-12-30 (versionName 2, versionCode 5, tag v2)
 ### Added

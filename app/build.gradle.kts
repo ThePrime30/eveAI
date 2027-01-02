@@ -29,9 +29,9 @@ android {
         applicationId = "com.eveai.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "2" // shown to users as "eveAI version 2"
-        // The eveAI server (Cloudflare Worker, see worker/README.md). The app holds no API keys; it only knows this URL.
+        versionCode = 6
+        versionName = "2.1" // shown to users as "NymAsk version 2.1" (formerly eveAI)
+        // The NymAsk server (formerly eveAI) (Cloudflare Worker, see worker/README.md). The app holds no API keys; it only knows this URL.
         // Build with -PeveEndpoint=https://eveai.<subdomain>.workers.dev
         val endpoint = (project.findProperty("eveEndpoint") as String?)?.trim()?.ifBlank { null }
             ?: "https://eveai.eveai-app.workers.dev"

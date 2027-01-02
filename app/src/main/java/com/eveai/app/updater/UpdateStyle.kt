@@ -5,7 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 
-/** Material 3 dialog look used across eveAI. */
+/** Material 3 dialog look used across NymAsk. */
 @Composable
 fun defaultUpdateDialogStyle(): UpdateDialogStyle {
     val cs = MaterialTheme.colorScheme

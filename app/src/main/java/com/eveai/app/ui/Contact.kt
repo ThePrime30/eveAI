@@ -30,7 +30,7 @@ object Contact {
     const val X_URL = "https://x.com/xos71"
     const val INSTAGRAM_URL = "https://www.instagram.com/_vexo69/"
     const val EMAIL = "xos71@hotmail.com"
-    const val EMAIL_SUBJECT = "eveAI version 2"
+    const val EMAIL_SUBJECT = "NymAsk"
 
     fun mailtoUri(): Uri = Uri.parse("mailto:$EMAIL?subject=" + Uri.encode(EMAIL_SUBJECT))
 

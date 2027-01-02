@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">eveAI</string>
+    <string name="app_name" translatable="false">NymAsk</string>
     <string name="new_chat">New chat</string>
     <string name="chats">Chats</string>
     <string name="settings">Settings</string>
@@ -33,9 +33,9 @@
     <string name="you">You</string>
     <string name="assistant">Assistant</string>
     <string name="theme">Theme</string>
-    <string name="app_version" translatable="false">eveAI version %1$s</string>
+    <string name="app_version" translatable="false">NymAsk version %1$s</string>
     <string name="answer_bn" translatable="false">বাংলা</string>
-    <string name="empty_hint">Ask anything. eveAI searches the web and shows where each answer comes from.</string>
+    <string name="empty_hint">Ask anything. NymAsk searches the web and shows where each answer comes from.</string>
     <string name="web_search">Web</string>
     <string name="web_on">Web search on</string>
     <string name="web_off">Web search off</string>
@@ -50,13 +50,13 @@
     <string name="web_default_hint">Use live web results and show sources. Turn off for quicker answers from the model alone.</string>
     <string name="privacy">Privacy</string>
     <string name="privacy_title">Before you start</string>
-    <string name="privacy_body">eveAI is free and needs no account or API key. To answer, your question and the last messages of the chat go to the eveAI server (Cloudflare), which sends them to a web search service (Tavily or Brave) and to an AI model provider (Google Gemini API, Cloudflare Workers AI, OpenRouter or Groq). The eveAI server keeps no logs and stores nothing.\n\nOn its free tier Google may use questions and answers to improve its products, and people may review them. Don\'t share passwords, health or money details, or anything private.\n\nYour chats are saved only on this phone. eveAI is for people aged 18 and over. Answers can be wrong, so check the sources.</string>
+    <string name="privacy_body">NymAsk is free and needs no account or API key. To answer, your question and the last messages of the chat go to the NymAsk server (Cloudflare), which sends them to a web search service (Tavily or Brave) and to an AI model provider (Google Gemini API, Cloudflare Workers AI, OpenRouter or Groq). The NymAsk server keeps no logs and stores nothing.\n\nOn its free tier Google may use questions and answers to improve its products, and people may review them. Don\'t share passwords, health or money details, or anything private.\n\nYour chats are saved only on this phone. NymAsk is for people aged 18 and over. Answers can be wrong, so check the sources.</string>
     <string name="privacy_ok">I understand</string>
     <string name="delete_all">Delete all chats</string>
     <string name="delete_all_q">Delete all chats on this phone?</string>
     <string name="about_line">Free AI answers from open-weight models, with live web sources.</string>
-    <string name="err_not_configured">This test build has no eveAI server address yet.</string>
-    <string name="err_network">Can’t reach eveAI. Check your connection and try again.</string>
+    <string name="err_not_configured">This test build has no NymAsk server address yet.</string>
+    <string name="err_network">Can’t reach NymAsk. Check your connection and try again.</string>
     <string name="err_rate">Too many messages at once. Wait a minute and try again.</string>
     <string name="err_busy">The free models are busy right now. Try again in a minute.</string>
     <string name="err_unavailable">No model is available right now. Try again shortly.</string>

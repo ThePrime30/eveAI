@@ -32,7 +32,7 @@
     <string name="you">আপনি</string>
     <string name="assistant">সহকারী</string>
     <string name="theme">থিম</string>
-    <string name="empty_hint">যেকোনো প্রশ্ন করুন। eveAI ওয়েবে খুঁজে উত্তর দেয় এবং প্রতিটি তথ্যের উৎস দেখায়।</string>
+    <string name="empty_hint">যেকোনো প্রশ্ন করুন। NymAsk ওয়েবে খুঁজে উত্তর দেয় এবং প্রতিটি তথ্যের উৎস দেখায়।</string>
     <string name="web_search">ওয়েব</string>
     <string name="web_on">ওয়েব সার্চ চালু</string>
     <string name="web_off">ওয়েব সার্চ বন্ধ</string>
@@ -47,13 +47,13 @@
     <string name="web_default_hint">সরাসরি ওয়েবের তথ্য ব্যবহার করে উৎস দেখায়। দ্রুত উত্তরের জন্য বন্ধ রাখুন; তখন শুধু মডেল উত্তর দেবে।</string>
     <string name="privacy">গোপনীয়তা</string>
     <string name="privacy_title">শুরু করার আগে</string>
-    <string name="privacy_body">eveAI বিনামূল্যে, কোনো অ্যাকাউন্ট বা API কী লাগে না। উত্তর দিতে আপনার প্রশ্ন ও চ্যাটের শেষ কয়েকটি বার্তা eveAI সার্ভারে (Cloudflare) যায়, যা সেগুলো একটি ওয়েব সার্চ সেবা (Tavily বা Brave) এবং একটি AI মডেল প্রোভাইডারে (Google Gemini API, Cloudflare Workers AI, OpenRouter বা Groq) পাঠায়। eveAI সার্ভার কোনো লগ রাখে না, কিছুই সংরক্ষণ করে না।\n\nবিনামূল্যের স্তরে Google প্রশ্ন ও উত্তর তাদের পণ্য উন্নত করতে ব্যবহার করতে পারে, এবং মানুষ সেগুলো পর্যালোচনা করতে পারে। পাসওয়ার্ড, স্বাস্থ্য বা আর্থিক তথ্য বা ব্যক্তিগত কিছু শেয়ার করবেন না।\n\nআপনার চ্যাট শুধু এই ফোনেই থাকে। eveAI ১৮ বছর ও তার বেশি বয়সীদের জন্য। উত্তর ভুল হতে পারে, তাই উৎস যাচাই করুন।</string>
+    <string name="privacy_body">NymAsk বিনামূল্যে, কোনো অ্যাকাউন্ট বা API কী লাগে না। উত্তর দিতে আপনার প্রশ্ন ও চ্যাটের শেষ কয়েকটি বার্তা NymAsk সার্ভারে (Cloudflare) যায়, যা সেগুলো একটি ওয়েব সার্চ সেবা (Tavily বা Brave) এবং একটি AI মডেল প্রোভাইডারে (Google Gemini API, Cloudflare Workers AI, OpenRouter বা Groq) পাঠায়। NymAsk সার্ভার কোনো লগ রাখে না, কিছুই সংরক্ষণ করে না।\n\nবিনামূল্যের স্তরে Google প্রশ্ন ও উত্তর তাদের পণ্য উন্নত করতে ব্যবহার করতে পারে, এবং মানুষ সেগুলো পর্যালোচনা করতে পারে। পাসওয়ার্ড, স্বাস্থ্য বা আর্থিক তথ্য বা ব্যক্তিগত কিছু শেয়ার করবেন না।\n\nআপনার চ্যাট শুধু এই ফোনেই থাকে। NymAsk ১৮ বছর ও তার বেশি বয়সীদের জন্য। উত্তর ভুল হতে পারে, তাই উৎস যাচাই করুন।</string>
     <string name="privacy_ok">বুঝেছি</string>
     <string name="delete_all">সব চ্যাট মুছুন</string>
     <string name="delete_all_q">এই ফোনের সব চ্যাট মুছবেন?</string>
     <string name="about_line">ওপেন-ওয়েট মডেল থেকে বিনামূল্যে AI উত্তর, সরাসরি ওয়েব উৎসসহ।</string>
-    <string name="err_not_configured">এই টেস্ট বিল্ডে এখনো eveAI সার্ভারের ঠিকানা নেই।</string>
-    <string name="err_network">eveAI-তে পৌঁছানো যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="err_not_configured">এই টেস্ট বিল্ডে এখনো NymAsk সার্ভারের ঠিকানা নেই।</string>
+    <string name="err_network">NymAsk-তে পৌঁছানো যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="err_rate">একসাথে অনেক বার্তা। এক মিনিট পর আবার চেষ্টা করুন।</string>
     <string name="err_busy">বিনামূল্যের মডেলগুলো এখন ব্যস্ত। এক মিনিট পর আবার চেষ্টা করুন।</string>
     <string name="err_unavailable">এখন কোনো মডেল পাওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।</string>
