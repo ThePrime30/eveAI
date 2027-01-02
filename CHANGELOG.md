@@ -2,6 +2,11 @@
 
 All notable changes to NymAsk (called eveAI until version 2.1). Releases are tagged `vX.Y`.
 
+## NymAsk 2.2 - new app icon - 2027-01-02 (versionName 2.2, versionCode 7, tag v2.2)
+### Changed
+- New NymAsk app icon: on the launcher (adaptive icon with a themed monochrome version for Android 13+), on the
+  website, in the web app and in the app cards on the VEXO sites.
+
 ## NymAsk 2.1 - eveAI is now NymAsk - 2027-01-02 (versionName 2.1, versionCode 6, tag v2.1)
 ### Changed
 - eveAI is now NymAsk: new name on the launcher, in the app, in the About and privacy texts, in update dialogs

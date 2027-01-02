@@ -6,7 +6,7 @@
 
 **NymAsk** (Free AI, No API key needed). Nothing to set up.
 
-**Website:** https://llc71.github.io/NymAsk/ · [Download NymAsk 2.1](https://github.com/llc71/NymAsk/releases/download/v2.1/NymAsk-v2.1.apk) · Instagram [@_vexo69](https://www.instagram.com/_vexo69/) · X [@xos71](https://x.com/xos71) · Email xos71@hotmail.com
+**Website:** https://llc71.github.io/NymAsk/ · [Download NymAsk 2.2](https://github.com/llc71/NymAsk/releases/download/v2.2/NymAsk-v2.2.apk) · Instagram [@_vexo69](https://www.instagram.com/_vexo69/) · X [@xos71](https://x.com/xos71) · Email xos71@hotmail.com
 
 **Topics:** `android` `ai` `llm` `open-weight` `gemma` `web-search` `open-source` `kotlin` `jetpack-compose`
 
@@ -69,9 +69,9 @@ phone ──question──▶ NymAsk server (Cloudflare Worker) ──▶ web se
 
 ## Install
 
-1. Download [`NymAsk-v2.1.apk`](https://github.com/llc71/NymAsk/releases/download/v2.1/NymAsk-v2.1.apk)
+1. Download [`NymAsk-v2.2.apk`](https://github.com/llc71/NymAsk/releases/download/v2.2/NymAsk-v2.2.apk)
    (or open the [latest release](https://github.com/llc71/NymAsk/releases/latest) and pick it under **Assets**).
-   SHA-256: `e28c6a7cac05f46de5adabfb19249762013b50e4f5954b7e3b76671e777e1dd0`
+   SHA-256: `b374f1443c43c939063981096a1360f72b085fce87bdfcc81e33dae35800e6c9`
 2. It installs as an update over eveAI v1.1 (API): same package and signing key.
 3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.
 4. Open NymAsk and read the privacy notice. Later versions arrive through the built-in update checker.

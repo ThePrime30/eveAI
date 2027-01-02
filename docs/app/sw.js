@@ -1,6 +1,6 @@
 /* NymAsk web: caches the app shell only so it opens fast and offline. API calls (another origin) are never
    intercepted or cached. Bump VERSION when the shell changes. */
-const VERSION = "eveai-shell-v3";
+const VERSION = "eveai-shell-v4";
 const SHELL = [
   "./",
   "index.html",
@@ -12,6 +12,7 @@ const SHELL = [
   "icons/icon-512.png",
   "icons/apple-touch-icon.png",
   "icons/favicon-32.png",
+  "icons/favicon.svg",
   "../assets/fonts/inter-latin.woff2",
 ];
 
